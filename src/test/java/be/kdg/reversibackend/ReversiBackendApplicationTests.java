@@ -1,4 +1,4 @@
-package be.kdg.reversibackend.reversibackend;
+package be.kdg.reversibackend;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
