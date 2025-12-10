@@ -3,7 +3,6 @@ package be.kdg.reversibackend.domain;
 import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.jmolecules.ddd.annotation.ValueObject;
 
 import java.io.Serializable;
 
