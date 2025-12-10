@@ -6,9 +6,6 @@ import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import org.jmolecules.ddd.annotation.Entity;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
 @Table(name = "reversi_boards")
 @AllArgsConstructor

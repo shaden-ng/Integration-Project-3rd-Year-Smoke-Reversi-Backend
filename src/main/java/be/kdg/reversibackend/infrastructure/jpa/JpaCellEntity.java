@@ -2,7 +2,6 @@ package be.kdg.reversibackend.infrastructure.jpa;
 
 import be.kdg.reversibackend.domain.Cell;
 import be.kdg.reversibackend.domain.Disc;
-import be.kdg.reversibackend.domain.ReversiBoard;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
