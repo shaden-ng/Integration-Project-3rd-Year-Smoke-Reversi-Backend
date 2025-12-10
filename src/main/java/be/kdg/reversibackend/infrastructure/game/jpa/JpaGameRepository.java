@@ -1,4 +1,4 @@
-package be.kdg.reversibackend.infrastructure.jpa;
+package be.kdg.reversibackend.infrastructure.game.jpa;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

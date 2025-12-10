@@ -1,8 +1,12 @@
-package be.kdg.reversibackend.domain;
+package be.kdg.reversibackend.domain.board;
 
+import be.kdg.reversibackend.domain.Cell;
+import be.kdg.reversibackend.domain.Disc;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.Entity;
+
+import java.util.UUID;
 
 @Entity
 @Getter
@@ -14,6 +18,7 @@ public class ReversiBoard {
     private int[][] directions;
 
     public ReversiBoard() { // for creating a new game
+        this.reversiBoardId = new ReversiBoardId(UUID.randomUUID());
         this.cells = new Cell[BOARD_SIZE][BOARD_SIZE];
         for (int r = 0; r < BOARD_SIZE; r++) {
             for (int c = 0; c < BOARD_SIZE; c++) {

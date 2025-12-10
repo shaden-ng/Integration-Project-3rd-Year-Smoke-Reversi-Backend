@@ -1,4 +1,4 @@
-package be.kdg.reversibackend.domain;
+package be.kdg.reversibackend.domain.board;
 
 import org.jmolecules.ddd.annotation.ValueObject;
 import org.springframework.util.Assert;

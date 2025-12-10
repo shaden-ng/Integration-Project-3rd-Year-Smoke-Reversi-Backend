@@ -5,10 +5,12 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.ValueObject;
 
+import java.io.Serializable;
+
 @Embeddable
 @Getter
 @AllArgsConstructor
-public class Cell {
+public class Cell implements Serializable {
     private int row;
     private int column;
     private Disc disc;

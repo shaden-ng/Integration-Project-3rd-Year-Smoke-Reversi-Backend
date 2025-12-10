@@ -1,7 +1,7 @@
 package be.kdg.reversibackend.api.dto;
 
 import be.kdg.reversibackend.domain.Cell;
-import be.kdg.reversibackend.domain.ReversiBoard;
+import be.kdg.reversibackend.domain.board.ReversiBoard;
 import org.jmolecules.ddd.annotation.ValueObject;
 
 @ValueObject

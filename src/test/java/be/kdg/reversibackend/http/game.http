@@ -1,0 +1,10 @@
+### Create new game with two players
+
+POST http://localhost:8082/api/games
+Content-Type: application/json
+Accept: application/json
+
+{
+  "player1Id": "9c07fd56-3dc6-4b5b-9a42-bf6bb7d9f71e",
+  "player2Id": "9c07fd56-3dc6-4b5b-9a42-bf6bd8d9f71e"
+}

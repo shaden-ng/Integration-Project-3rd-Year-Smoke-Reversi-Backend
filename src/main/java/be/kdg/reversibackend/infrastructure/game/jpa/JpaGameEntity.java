@@ -1,10 +1,10 @@
-package be.kdg.reversibackend.infrastructure.jpa;
+package be.kdg.reversibackend.infrastructure.game.jpa;
 
 import be.kdg.reversibackend.domain.*;
 import be.kdg.reversibackend.domain.game.Game;
 import be.kdg.reversibackend.domain.game.GameId;
 import be.kdg.reversibackend.domain.game.GameStatus;
-import be.kdg.reversibackend.domain.player.PlayerId;
+import be.kdg.reversibackend.infrastructure.board.jpa.JpaBoardEntity;
 import jakarta.persistence.*;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
@@ -21,7 +21,7 @@ public class JpaGameEntity {
     private UUID lobbyId;
     @OneToOne
     @JoinColumn(name = "board_id", nullable = false)
-    private JpaReversiBoardEntity board;
+    private JpaBoardEntity board;
     @Column(nullable = false)
     private UUID blackPlayer;
     @Column(nullable = false)
@@ -38,7 +38,7 @@ public class JpaGameEntity {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
-    public JpaGameEntity(UUID gameId, UUID lobbyId, JpaReversiBoardEntity board, UUID blackPlayer, UUID whitePlayer, Disc currentTurn, GameStatus gameStatus, int consecutivePasses, LocalDateTime startTime, LocalDateTime endTime) {
+    public JpaGameEntity(UUID gameId, UUID lobbyId, JpaBoardEntity board, UUID blackPlayer, UUID whitePlayer, Disc currentTurn, GameStatus gameStatus, int consecutivePasses, LocalDateTime startTime, LocalDateTime endTime) {
         this.gameId = gameId;
         this.lobbyId = lobbyId;
         this.board = board;
@@ -59,9 +59,9 @@ public class JpaGameEntity {
         JpaGameEntity entity = new JpaGameEntity(
                 game.getGameId().id(),
                 game.getLobbyId(),
-                JpaReversiBoardEntity.fromDomain(game.getBoard()),
-                game.getBlackPlayer().id(),
-                game.getWhitePlayer().id(),
+                JpaBoardEntity.fromDomain(game.getBoard()),
+                game.getBlackPlayer(),
+                game.getWhitePlayer(),
                 game.getCurrentTurn(),
                 game.getGameStatus(),
                 game.getConsecutivePasses(),
@@ -78,8 +78,8 @@ public class JpaGameEntity {
                 new GameId(gameId),
                 lobbyId,
                 board.toDomain(),
-                new PlayerId(blackPlayer),
-                new PlayerId(whitePlayer),
+                blackPlayer,
+                whitePlayer,
                 currentTurn,
                 gameStatus,
                 consecutivePasses,

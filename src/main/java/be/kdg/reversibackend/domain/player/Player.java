@@ -5,11 +5,13 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.ValueObject;
 
+import java.util.UUID;
+
 @ValueObject
 @Getter
 @AllArgsConstructor
 public class Player {
-    private PlayerId playerId;
+    private UUID playerId;
     private String playerName;
     private Disc disc;
 }
