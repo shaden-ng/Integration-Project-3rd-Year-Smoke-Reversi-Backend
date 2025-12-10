@@ -1,10 +1,7 @@
 package be.kdg.reversibackend.infrastructure.jpa;
 
 import be.kdg.reversibackend.domain.*;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
@@ -12,23 +9,47 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @AggregateRoot
-@AllArgsConstructor
 @Table(name = "games")
 public class JpaGameEntity {
     @Id
     private UUID gameId;
+    @Column(nullable = false)
     private UUID lobbyId;
-    private JpaReversiBoard board;
+    @OneToOne
+    @JoinColumn(name = "board_id", nullable = false)
+    private JpaReversiBoardEntity board;
+    @Column(nullable = false)
     private UUID blackPlayer;
+    @Column(nullable = false)
     private UUID whitePlayer;
+
 
     @Enumerated(EnumType.STRING)
     private Disc currentTurn;
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private GameStatus gameStatus;
     private int consecutivePasses;  // If both players pass consecutively, the game ends because no further moves are possible.
+    @Column(nullable = false)
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+
+//    protected JpaRestaurantEntity() {
+//    }
+
+
+    public JpaGameEntity(UUID gameId, UUID lobbyId, JpaReversiBoardEntity board, UUID blackPlayer, UUID whitePlayer, Disc currentTurn, GameStatus gameStatus, int consecutivePasses, LocalDateTime startTime, LocalDateTime endTime) {
+        this.gameId = gameId;
+        this.lobbyId = lobbyId;
+        this.board = board;
+        this.blackPlayer = blackPlayer;
+        this.whitePlayer = whitePlayer;
+        this.currentTurn = currentTurn;
+        this.gameStatus = gameStatus;
+        this.consecutivePasses = consecutivePasses;
+        this.startTime = startTime;
+        this.endTime = endTime;
+    }
 
     public static JpaGameEntity fromDomain(Game game) {
 //        String boardState = game.getBoard().encodeBoardState();
@@ -36,7 +57,7 @@ public class JpaGameEntity {
         JpaGameEntity entity = new JpaGameEntity(
                 game.getGameId().id(),
                 game.getLobbyId(),
-                game.getBoard(),
+                JpaReversiBoardEntity.fromDomain(game.getBoard()),
                 game.getBlackPlayer().id(),
                 game.getWhitePlayer().id(),
                 game.getCurrentTurn(),
@@ -54,7 +75,7 @@ public class JpaGameEntity {
         return new Game(
                 new GameId(gameId),
                 lobbyId,
-                board,
+                board.toDomain(),
                 new PlayerId(blackPlayer),
                 new PlayerId(whitePlayer),
                 currentTurn,

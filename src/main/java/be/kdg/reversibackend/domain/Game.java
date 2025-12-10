@@ -21,4 +21,13 @@ public class Game {
     private int consecutivePasses;  // If both players pass consecutively, the game ends because no further moves are possible.
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+
+    public Game(GameId gameId, UUID lobbyId, ReversiBoard board, PlayerId blackPlayer, PlayerId whitePlayer, LocalDateTime startTime) { //only for creating a new game
+        this.gameId = gameId;
+        this.lobbyId = lobbyId;
+        this.board = board;
+        this.blackPlayer = blackPlayer;
+        this.whitePlayer = whitePlayer;
+        this.startTime = startTime;
+    }
 }
