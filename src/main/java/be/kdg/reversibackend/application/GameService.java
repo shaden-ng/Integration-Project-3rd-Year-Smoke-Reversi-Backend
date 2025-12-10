@@ -7,9 +7,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional
 public class GameService {
-    private final GameRepository gameRepository;
+    private final GameRepository dbGameRepository;
 
-    public GameService(GameRepository gameRepository) {
-        this.gameRepository = gameRepository;
+    public GameService(GameRepository dbGameRepository) {
+        this.dbGameRepository = dbGameRepository;
     }
 }

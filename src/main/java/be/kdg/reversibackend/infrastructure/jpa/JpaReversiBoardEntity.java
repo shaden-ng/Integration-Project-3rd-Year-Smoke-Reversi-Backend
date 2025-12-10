@@ -2,44 +2,52 @@ package be.kdg.reversibackend.infrastructure.jpa;
 
 import be.kdg.reversibackend.domain.Cell;
 import be.kdg.reversibackend.domain.ReversiBoard;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import org.jmolecules.ddd.annotation.Entity;
+import be.kdg.reversibackend.domain.ReversiBoardId;
+import be.kdg.reversibackend.infrastructure.converters.CellArrayConverter;
+import be.kdg.reversibackend.infrastructure.converters.IntArray2DConverter;
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
 
 @Entity
 @Table(name = "reversi_boards")
-@AllArgsConstructor
 public class JpaReversiBoardEntity {
-    private JpaCellEntity[][] cells;
+    @Id
+    private UUID id;
+
+    @Convert(converter = CellArrayConverter.class)
+    @Column(columnDefinition = "TEXT")
+    private Cell[][] cells;
+
+    @Convert(converter = IntArray2DConverter.class)
+    @Column(columnDefinition = "TEXT")
     private int[][] directions;
 
-    public static JpaReversiBoardEntity fromDomain(ReversiBoard reversiBoard) {
-        // Convert Cell[][] to JpaCellEntity[][]
-        Cell[][] domainCells = reversiBoard.getCells();
+    public JpaReversiBoardEntity() {} // Jpa default constructor
 
-        JpaCellEntity[][] jpaCells = new JpaCellEntity[ReversiBoard.BOARD_SIZE][ReversiBoard.BOARD_SIZE];
+    public JpaReversiBoardEntity(UUID id, Cell[][] cells, int[][] directions) {
+        this.id = id;
+        this.cells = cells;
+        this.directions = directions;
+    }
 
-        for (int r = 0; r < domainCells.length; r++) {
-            for (int c = 0; c < domainCells[r].length; c++) {
-                jpaCells[r][c] = JpaCellEntity.fromDomain(domainCells[r][c]);
-            }
-        }
-
-        return new JpaReversiBoardEntity(jpaCells, reversiBoard.getDirections());
+    public static JpaReversiBoardEntity fromDomain(ReversiBoard board) {
+        return new JpaReversiBoardEntity(
+                board.getReversiBoardId().id(),
+                board.getCells(),
+                board.getDirections()
+        );
     }
 
     public ReversiBoard toDomain() {
-        // convert each JPA cell to domain cell
-        Cell[][] domainCells = new Cell[ReversiBoard.BOARD_SIZE][ReversiBoard.BOARD_SIZE];
-
-        for (int r = 0; r < cells.length; r++) {
-            for (int c = 0; c < cells[r].length; c++) {
-                domainCells[r][c] = cells[r][c].toDomain();
-            }
-        }
-
-        return new ReversiBoard(domainCells, directions);
+        return new ReversiBoard(
+                new ReversiBoardId(id),
+                cells,
+                directions
+        );
     }
-
 }
 

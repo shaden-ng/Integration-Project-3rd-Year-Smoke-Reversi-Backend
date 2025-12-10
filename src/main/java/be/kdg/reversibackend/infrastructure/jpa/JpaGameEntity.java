@@ -11,8 +11,9 @@ import org.jmolecules.ddd.annotation.AggregateRoot;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-@AggregateRoot
+@Entity
 @Table(name = "games")
+@AggregateRoot
 public class JpaGameEntity {
     @Id
     private UUID gameId;
@@ -37,10 +38,6 @@ public class JpaGameEntity {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
-//    protected JpaRestaurantEntity() {
-//    }
-
-
     public JpaGameEntity(UUID gameId, UUID lobbyId, JpaReversiBoardEntity board, UUID blackPlayer, UUID whitePlayer, Disc currentTurn, GameStatus gameStatus, int consecutivePasses, LocalDateTime startTime, LocalDateTime endTime) {
         this.gameId = gameId;
         this.lobbyId = lobbyId;
@@ -53,6 +50,8 @@ public class JpaGameEntity {
         this.startTime = startTime;
         this.endTime = endTime;
     }
+
+    protected JpaGameEntity() {}
 
     public static JpaGameEntity fromDomain(Game game) {
 //        String boardState = game.getBoard().encodeBoardState();

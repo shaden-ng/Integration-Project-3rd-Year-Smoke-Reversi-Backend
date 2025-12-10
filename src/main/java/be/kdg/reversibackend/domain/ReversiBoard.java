@@ -9,6 +9,7 @@ import org.jmolecules.ddd.annotation.Entity;
 @AllArgsConstructor
 public class ReversiBoard {
     public static int BOARD_SIZE = 8;
+    private ReversiBoardId reversiBoardId;
     private Cell[][] cells;
     private int[][] directions;
 

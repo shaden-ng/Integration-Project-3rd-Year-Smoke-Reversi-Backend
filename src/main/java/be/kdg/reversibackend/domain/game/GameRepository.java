@@ -1,6 +1,6 @@
 package be.kdg.reversibackend.domain.game;
 
-import org.jmolecules.ddd.annotation.Repository;
+import org.springframework.stereotype.Repository;
 
 @Repository
 public interface GameRepository {
