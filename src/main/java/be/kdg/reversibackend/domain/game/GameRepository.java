@@ -1,4 +1,4 @@
-package be.kdg.reversibackend.domain;
+package be.kdg.reversibackend.domain.game;
 
 import org.jmolecules.ddd.annotation.Repository;
 

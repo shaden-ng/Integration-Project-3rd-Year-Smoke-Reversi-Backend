@@ -13,7 +13,12 @@ public class ReversiBoard {
     private int[][] directions;
 
     public ReversiBoard() { // for creating a new game
-        Cell[][] cells = new Cell[BOARD_SIZE][BOARD_SIZE];
-//        int[][] directions = new int[][];
+        this.cells = new Cell[BOARD_SIZE][BOARD_SIZE];
+        for (int r = 0; r < BOARD_SIZE; r++) {
+            for (int c = 0; c < BOARD_SIZE; c++) {
+                this.cells[r][c] = new Cell(r, c, Disc.EMPTY);
+            }
+        }
+//        this.directions = new int[][]; TODO?
     }
 }

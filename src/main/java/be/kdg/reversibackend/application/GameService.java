@@ -1,6 +1,6 @@
 package be.kdg.reversibackend.application;
 
-import be.kdg.reversibackend.domain.GameRepository;
+import be.kdg.reversibackend.domain.game.GameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

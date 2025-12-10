@@ -1,4 +1,4 @@
-package be.kdg.reversibackend.domain;
+package be.kdg.reversibackend.domain.player;
 import org.jmolecules.ddd.annotation.*;
 import org.springframework.util.Assert;
 

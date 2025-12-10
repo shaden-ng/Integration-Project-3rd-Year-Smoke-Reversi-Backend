@@ -1,8 +1,11 @@
 package be.kdg.reversibackend.infrastructure.jpa;
 
 import be.kdg.reversibackend.domain.*;
+import be.kdg.reversibackend.domain.game.Game;
+import be.kdg.reversibackend.domain.game.GameId;
+import be.kdg.reversibackend.domain.game.GameStatus;
+import be.kdg.reversibackend.domain.player.PlayerId;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
 import java.time.LocalDateTime;

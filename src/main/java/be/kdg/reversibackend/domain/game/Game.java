@@ -1,5 +1,8 @@
-package be.kdg.reversibackend.domain;
+package be.kdg.reversibackend.domain.game;
 
+import be.kdg.reversibackend.domain.Disc;
+import be.kdg.reversibackend.domain.player.PlayerId;
+import be.kdg.reversibackend.domain.ReversiBoard;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.AggregateRoot;
