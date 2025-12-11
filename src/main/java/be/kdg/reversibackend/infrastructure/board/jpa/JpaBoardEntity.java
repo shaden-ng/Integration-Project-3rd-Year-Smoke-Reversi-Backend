@@ -1,6 +1,5 @@
 package be.kdg.reversibackend.infrastructure.board.jpa;
 
-//import be.kdg.reversibackend.domain.Cell;
 import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.board.ReversiBoard;
 import be.kdg.reversibackend.domain.board.ReversiBoardId;
@@ -18,7 +17,6 @@ public class JpaBoardEntity {
 
     @Convert(converter = CellArrayConverter.class)
     @Column(columnDefinition = "TEXT")
-//    private Cell[][] cells;
     private Disc[][] cells;
 
     @Convert(converter = IntArray2DConverter.class)
