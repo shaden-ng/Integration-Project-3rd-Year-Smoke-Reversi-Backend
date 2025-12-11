@@ -1,6 +1,5 @@
 package be.kdg.reversibackend.domain.board;
 
-//import be.kdg.reversibackend.domain.Cell;
 import be.kdg.reversibackend.domain.Disc;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,7 +13,6 @@ import java.util.UUID;
 public class ReversiBoard {
     public static int BOARD_SIZE = 8;
     private ReversiBoardId reversiBoardId;
-//    private Cell[][] cells;
     private Disc[][] cells;
     private int[][] directions;
 

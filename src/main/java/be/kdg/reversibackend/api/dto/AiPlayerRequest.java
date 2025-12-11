@@ -1,6 +1,5 @@
 package be.kdg.reversibackend.api.dto;
 
-import be.kdg.reversibackend.domain.Disc;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
