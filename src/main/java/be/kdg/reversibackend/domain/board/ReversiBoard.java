@@ -1,6 +1,6 @@
 package be.kdg.reversibackend.domain.board;
 
-import be.kdg.reversibackend.domain.Cell;
+//import be.kdg.reversibackend.domain.Cell;
 import be.kdg.reversibackend.domain.Disc;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,15 +14,16 @@ import java.util.UUID;
 public class ReversiBoard {
     public static int BOARD_SIZE = 8;
     private ReversiBoardId reversiBoardId;
-    private Cell[][] cells;
+//    private Cell[][] cells;
+    private Disc[][] cells;
     private int[][] directions;
 
     public ReversiBoard() { // for creating a new game
         this.reversiBoardId = new ReversiBoardId(UUID.randomUUID());
-        this.cells = new Cell[BOARD_SIZE][BOARD_SIZE];
+        this.cells = new Disc[BOARD_SIZE][BOARD_SIZE];
         for (int r = 0; r < BOARD_SIZE; r++) {
             for (int c = 0; c < BOARD_SIZE; c++) {
-                this.cells[r][c] = new Cell(r, c, Disc.EMPTY);
+                this.cells[r][c] = Disc.EMPTY;
             }
         }
         boolean swap = Math.random() < 0.5;
@@ -32,11 +33,11 @@ public class ReversiBoard {
         // Initial Reversi setup
         int mid = BOARD_SIZE / 2;
 
-        this.cells[mid - 1][mid - 1].placeDisc(color1);
-        this.cells[mid][mid].placeDisc(color1);
+        this.cells[mid - 1][mid - 1] = color1;
+        this.cells[mid][mid] = color1;
 
-        this.cells[mid - 1][mid].placeDisc(color2);
-        this.cells[mid][mid - 1].placeDisc(color2);
+        this.cells[mid - 1][mid] = color2;
+        this.cells[mid][mid - 1] = color2;
 
         // Initialize directions array
         this.directions = new int[][] {
