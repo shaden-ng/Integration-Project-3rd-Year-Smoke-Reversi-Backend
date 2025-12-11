@@ -19,7 +19,7 @@ public class JpaGameEntity {
     private UUID gameId;
     @Column(nullable = false)
     private UUID lobbyId;
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "board_id", nullable = false)
     private JpaBoardEntity board;
     @Column(nullable = false)

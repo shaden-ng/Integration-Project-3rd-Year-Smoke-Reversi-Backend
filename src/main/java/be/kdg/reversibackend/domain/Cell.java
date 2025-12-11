@@ -15,4 +15,8 @@ public class Cell implements Serializable {
     private Disc disc;
 
     public Cell() {} // Jpa constructor
+
+    public void placeDisc(Disc disc){
+        this.disc = disc;
+    }
 }

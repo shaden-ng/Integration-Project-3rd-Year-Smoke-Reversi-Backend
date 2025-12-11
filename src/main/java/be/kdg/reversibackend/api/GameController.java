@@ -4,11 +4,11 @@ import be.kdg.reversibackend.api.dto.GameDto;
 import be.kdg.reversibackend.api.dto.NewGameDto;
 import be.kdg.reversibackend.application.GameService;
 import be.kdg.reversibackend.domain.game.Game;
+import be.kdg.reversibackend.domain.game.GameId;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/games")
@@ -27,5 +27,14 @@ public class GameController {
         final Game game = gameService.addGame(dto.player1Id(), dto.player2Id());
 
         return ResponseEntity.ok(GameDto.fromDomain(game));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<GameDto> GetGame(@PathVariable UUID id) {
+        return ResponseEntity.ok(
+                GameDto.fromDomain(
+                        gameService.getGame(new GameId(id))
+                )
+        );
     }
 }

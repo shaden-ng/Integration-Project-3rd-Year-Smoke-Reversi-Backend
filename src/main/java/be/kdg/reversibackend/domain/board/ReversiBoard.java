@@ -25,6 +25,24 @@ public class ReversiBoard {
                 this.cells[r][c] = new Cell(r, c, Disc.EMPTY);
             }
         }
-//        this.directions = new int[][]; TODO?
+        boolean swap = Math.random() < 0.5;
+        Disc color1 = swap ? Disc.BLACK : Disc.WHITE;
+        Disc color2 = swap ? Disc.WHITE : Disc.BLACK;
+
+        // Initial Reversi setup
+        int mid = BOARD_SIZE / 2;
+
+        this.cells[mid - 1][mid - 1].placeDisc(color1);
+        this.cells[mid][mid].placeDisc(color1);
+
+        this.cells[mid - 1][mid].placeDisc(color2);
+        this.cells[mid][mid - 1].placeDisc(color2);
+
+        // Initialize directions array
+        this.directions = new int[][] {
+                {-1, -1}, {-1, 0}, {-1, 1},
+                {0, -1},           {0, 1},
+                {1, -1},  {1, 0},  {1, 1}
+        };
     }
 }

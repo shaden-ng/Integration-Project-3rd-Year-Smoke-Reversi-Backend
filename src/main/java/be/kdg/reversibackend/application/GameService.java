@@ -1,6 +1,7 @@
 package be.kdg.reversibackend.application;
 
 import be.kdg.reversibackend.domain.board.ReversiBoard;
+import be.kdg.reversibackend.domain.exceptions.NotFoundException;
 import be.kdg.reversibackend.domain.game.Game;
 import be.kdg.reversibackend.domain.game.GameId;
 import be.kdg.reversibackend.domain.game.GameRepository;
@@ -22,7 +23,6 @@ public class GameService {
     }
 
     public Game addGame(UUID player1Id, UUID player2Id) {
-        // 1️⃣ Create new board
         ReversiBoard board = new ReversiBoard();
         dbBoardRepository.addBoard(board); // save to DB first
 
@@ -32,5 +32,9 @@ public class GameService {
 
         dbGameRepository.addGame(game);
         return game;
+    }
+
+    public Game getGame(final GameId gameId) {
+        return dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with  id: " + gameId));
     }
 }
