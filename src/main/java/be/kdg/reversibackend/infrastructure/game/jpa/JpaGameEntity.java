@@ -9,6 +9,8 @@ import jakarta.persistence.*;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 @Entity
@@ -27,6 +29,12 @@ public class JpaGameEntity {
     @Column(nullable = false)
     private UUID whitePlayer;
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "game_scores", joinColumns = @JoinColumn(name = "game_id"))
+    @MapKeyColumn(name = "disc")
+    @Column(name = "score")
+    @Enumerated(EnumType.STRING)
+    private Map<Disc, Integer> scores = new HashMap<>();
 
     @Enumerated(EnumType.STRING)
     private Disc currentTurn;
@@ -38,12 +46,13 @@ public class JpaGameEntity {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
-    public JpaGameEntity(UUID gameId, UUID lobbyId, JpaBoardEntity board, UUID blackPlayer, UUID whitePlayer, Disc currentTurn, GameStatus gameStatus, int consecutivePasses, LocalDateTime startTime, LocalDateTime endTime) {
+    public JpaGameEntity(UUID gameId, UUID lobbyId, JpaBoardEntity board, UUID blackPlayer, UUID whitePlayer, Map<Disc, Integer> scores, Disc currentTurn, GameStatus gameStatus, int consecutivePasses, LocalDateTime startTime, LocalDateTime endTime) {
         this.gameId = gameId;
         this.lobbyId = lobbyId;
         this.board = board;
         this.blackPlayer = blackPlayer;
         this.whitePlayer = whitePlayer;
+        this.scores = scores;
         this.currentTurn = currentTurn;
         this.gameStatus = gameStatus;
         this.consecutivePasses = consecutivePasses;
@@ -62,6 +71,7 @@ public class JpaGameEntity {
                 JpaBoardEntity.fromDomain(game.getBoard()),
                 game.getBlackPlayer(),
                 game.getWhitePlayer(),
+                game.getScores(),
                 game.getCurrentTurn(),
                 game.getGameStatus(),
                 game.getConsecutivePasses(),
@@ -80,6 +90,7 @@ public class JpaGameEntity {
                 board.toDomain(),
                 blackPlayer,
                 whitePlayer,
+                scores,
                 currentTurn,
                 gameStatus,
                 consecutivePasses,

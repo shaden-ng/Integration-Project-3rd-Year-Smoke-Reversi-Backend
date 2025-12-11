@@ -1,10 +1,13 @@
 package be.kdg.reversibackend.domain.board;
 
 import be.kdg.reversibackend.domain.Disc;
+import be.kdg.reversibackend.domain.exceptions.InvalidMoveException;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.Entity;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -43,5 +46,113 @@ public class ReversiBoard {
                 {0, -1},           {0, 1},
                 {1, -1},  {1, 0},  {1, 1}
         };
+    }
+
+    public void placeDiscAndFlip(Disc playerDisc, int row, int column) {
+        if (cells[row][column] != Disc.EMPTY) {
+            throw new InvalidMoveException("Invalid move: Cell is not empty");
+        }
+
+        Disc opponent = playerDisc.opposite();
+        boolean validMove = false;
+
+        List<int[]> discsToFlip = new ArrayList<>();
+
+        for (int[] dir : directions) {
+            int dr = dir[0];
+            int dc = dir[1];
+
+            int r = row + dr;
+            int c = column + dc;
+
+            List<int[]> tempFlips = new ArrayList<>();
+
+            // Must start with an adjacent opponent disc
+            if (!isOnBoard(r, c) || cells[r][c] != opponent) {
+                continue;
+            }
+
+            tempFlips.add(new int[]{r, c});
+            r += dr;
+            c += dc;
+
+            // Continue collecting opponent discs
+            while (isOnBoard(r, c) && cells[r][c] == opponent) {
+                tempFlips.add(new int[]{r, c});
+                r += dr;
+                c += dc;
+            }
+
+            // Valid only if we close the line with our own disc
+            if (isOnBoard(r, c) && cells[r][c] == playerDisc) {
+                discsToFlip.addAll(tempFlips);
+                validMove = true;
+            }
+        }
+
+        if (!validMove) {
+            throw new InvalidMoveException("Invalid move: no discs flipped");
+        }
+
+        // Place disc
+        cells[row][column] = playerDisc;
+
+        // Flip discs
+        for (int[] pos : discsToFlip) {
+            cells[pos[0]][pos[1]] = playerDisc;
+        }
+    }
+
+    // check if cell is still part of the board
+    private boolean isOnBoard(int r, int c) {
+        return r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE;
+    }
+
+    public List<int[]> getValidMoves(Disc player) {
+        List<int[]> validMoves = new ArrayList<>();
+
+        for (int r = 0; r < BOARD_SIZE; r++) {
+            for (int c = 0; c < BOARD_SIZE; c++) {
+                if (cells[r][c] == Disc.EMPTY && canFlip(player, r, c)) {
+                    validMoves.add(new int[]{r, c});
+                }
+            }
+        }
+
+        return validMoves;
+    }
+
+    // Helper method to check if placing a disc flips at least one opponent disc
+    private boolean canFlip(Disc playerDisc, int row, int col) {
+        Disc opponent = playerDisc.opposite();
+
+        for (int[] dir : directions) {
+            int dr = dir[0];
+            int dc = dir[1];
+
+            int r = row + dr;
+            int c = col + dc;
+            boolean hasOpponentBetween = false;
+
+            // First, there must be at least one opponent disc
+            if (!isOnBoard(r, c) || cells[r][c] != opponent) continue;
+
+            hasOpponentBetween = true;
+            r += dr;
+            c += dc;
+
+            // Continue along direction
+            while (isOnBoard(r, c)) {
+                if (cells[r][c] == Disc.EMPTY) break;
+                if (cells[r][c] == playerDisc) {
+                    if (hasOpponentBetween) return true; // Valid move
+                    break;
+                }
+                r += dr;
+                c += dc;
+            }
+        }
+
+        return false; // No flips found
     }
 }
