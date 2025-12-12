@@ -21,4 +21,11 @@ public class DbPlayerRepository implements PlayerRepository {
     public Optional<Player> getPlayer(PlayerId playerId) {
         return jpaPlayerRepository.findById(playerId.id()).map(JpaPlayerEntity::toDomain);
     }
+
+    @Override
+    public Player addPlayer(Player player) {
+        JpaPlayerEntity entity = JpaPlayerEntity.fromDomain(player);
+        jpaPlayerRepository.save(entity);
+        return player;
+    }
 }

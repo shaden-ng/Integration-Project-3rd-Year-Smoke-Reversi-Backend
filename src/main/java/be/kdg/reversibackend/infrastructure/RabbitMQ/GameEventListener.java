@@ -1,7 +1,9 @@
 package be.kdg.reversibackend.infrastructure.RabbitMQ;
 
-import be.kdg.reversibackend.application.GameService;
+import be.kdg.reversibackend.application.*;
+import be.kdg.reversibackend.domain.*;
 import be.kdg.reversibackend.domain.game.Game;
+import be.kdg.reversibackend.domain.player.*;
 import be.kdg.reversibackend.infrastructure.RabbitMQ.config.RabbitMQTopology;
 import be.kdg.reversibackend.infrastructure.RabbitMQ.events.StartGameRequestEvent;
 import org.slf4j.Logger;
@@ -14,10 +16,12 @@ public class GameEventListener {
     private static final Logger logger = LoggerFactory.getLogger(GameEventListener.class);
 
     private final GameService gameService;
+    private final PlayerService playerService;
     private final GameEventPublisher gameEventPublisher;
 
-    public GameEventListener(GameService gameService, GameEventPublisher gameEventPublisher) {
+    public GameEventListener(GameService gameService, PlayerService playerService, GameEventPublisher gameEventPublisher) {
         this.gameService = gameService;
+        this.playerService = playerService;
         this.gameEventPublisher = gameEventPublisher;
     }
 
@@ -32,9 +36,13 @@ public class GameEventListener {
                         event.lobbyId(), event.playerIds().size());
                 return;
             }
+
+            Player player1 = playerService.createPlayer(event.playerName(), Disc.BLACK);
+            Player player2 = playerService.createPlayer(event.playerName(), Disc.WHITE);
+
             Game game = gameService.addGame(
-                    event.playerIds().get(0),
-                    event.playerIds().get(1)
+                    player1.getPlayerId().id(),
+                    player2.getPlayerId().id()
             );
 
             logger.info("Successfully created game {} for lobby {}",
@@ -47,4 +55,5 @@ public class GameEventListener {
                     event.lobbyId(), e.getMessage(), e);
         }
     }
+
 }
