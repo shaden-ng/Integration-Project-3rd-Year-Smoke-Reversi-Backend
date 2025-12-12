@@ -7,7 +7,6 @@ import be.kdg.reversibackend.domain.game.GameId;
 import be.kdg.reversibackend.domain.game.GameRepository;
 import be.kdg.reversibackend.domain.player.Player;
 import be.kdg.reversibackend.domain.player.PlayerId;
-import be.kdg.reversibackend.infrastructure.board.DbBoardRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

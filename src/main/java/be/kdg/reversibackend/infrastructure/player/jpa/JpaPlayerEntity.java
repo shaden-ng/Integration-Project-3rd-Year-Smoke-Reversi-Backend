@@ -26,12 +26,11 @@ public class JpaPlayerEntity {
     }
 
     public static JpaPlayerEntity fromDomain(Player player) {
-        JpaPlayerEntity entity = new JpaPlayerEntity(
+        return new JpaPlayerEntity(
                 player.getPlayerId().id(),
                 player.getPlayerName(),
                 player.getDisc().toString()
         );
-        return entity;
     }
 
     public Player toDomain() {
