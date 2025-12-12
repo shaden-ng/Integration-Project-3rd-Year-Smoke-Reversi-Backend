@@ -1,10 +1,12 @@
 package be.kdg.reversibackend.api;
 
-import be.kdg.reversibackend.api.dto.GameDto;
-import be.kdg.reversibackend.api.dto.NewGameDto;
+import be.kdg.reversibackend.api.dto.game.GameDto;
+import be.kdg.reversibackend.api.dto.game.MoveDto;
+import be.kdg.reversibackend.api.dto.game.NewGameDto;
 import be.kdg.reversibackend.application.GameService;
 import be.kdg.reversibackend.domain.game.Game;
 import be.kdg.reversibackend.domain.game.GameId;
+import be.kdg.reversibackend.domain.player.PlayerId;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -38,4 +40,14 @@ public class GameController {
                 )
         );
     }
+
+//    @PostMapping("/{id}/moves")
+//    public ResponseEntity<GameDto> makeMove(@RequestBody MoveDto dto) {
+//        PlayerId player1Id = new PlayerId(UUID.fromString(dto.id()));
+////        PlayerId player2Id = new PlayerId(dto.player2Id());
+//
+//        final Game game = gameService.makeMove(player1Id, dto.row(), dto.column());
+//
+//        return ResponseEntity.ok(GameDto.fromDomain(game));
+//    }
 }

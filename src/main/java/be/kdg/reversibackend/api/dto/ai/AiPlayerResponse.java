@@ -1,4 +1,4 @@
-package be.kdg.reversibackend.api.dto;
+package be.kdg.reversibackend.api.dto.ai;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

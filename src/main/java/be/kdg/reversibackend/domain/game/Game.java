@@ -18,8 +18,8 @@ public class Game {
     private GameId gameId;
     private UUID lobbyId;
     private ReversiBoard board;
-    private UUID blackPlayer;
-    private UUID whitePlayer;
+    private Player blackPlayer;
+    private Player whitePlayer;
     private Map<Disc, Integer> scores;
     private Disc currentTurn;
     private GameStatus gameStatus;
@@ -27,7 +27,7 @@ public class Game {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
-    public Game(GameId gameId, UUID lobbyId, ReversiBoard board,UUID blackPlayer, UUID whitePlayer) { //only for creating a new game
+    public Game(GameId gameId, UUID lobbyId, ReversiBoard board, Player blackPlayer, Player whitePlayer) { //only for creating a new game
         this.gameId = gameId;
         this.lobbyId = lobbyId;
         this.board = board;
@@ -41,7 +41,7 @@ public class Game {
 
     public void makeMove(Player player, int row, int column) {
         Disc playerDisc = player.getDisc();
-        this.board.placeDiscAndFlip(playerDisc, row, column);
+        board.placeDiscAndFlip(playerDisc, row, column);
         switchTurn();
     }
 
@@ -57,7 +57,13 @@ public class Game {
         consecutivePasses++;
         // Check if game is over (passes = 2)
         if (consecutivePasses >= 2) {
-            gameStatus = GameStatus.;
+            if(scores.get(Disc.BLACK) > scores.get(Disc.WHITE)) {
+                gameStatus = GameStatus.FIRST_PLAYER_WIN;
+            } else if (scores.get(Disc.WHITE) > scores.get(Disc.BLACK)) {
+                gameStatus = GameStatus.SECOND_PLAYER_WIN;
+            } else {
+               gameStatus = GameStatus.DRAW;
+            }
             endTime = LocalDateTime.now();
             return;
         }

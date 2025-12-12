@@ -132,22 +132,18 @@ public class ReversiBoard {
 
             int r = row + dr;
             int c = col + dc;
-            boolean hasOpponentBetween = false;
 
-            // First, there must be at least one opponent disc
+            // Step 1: Adjacent cell must be opponent
             if (!isOnBoard(r, c) || cells[r][c] != opponent) continue;
 
-            hasOpponentBetween = true;
+            // Step 2: Continue along direction until we hit a player disc or empty
             r += dr;
             c += dc;
 
             // Continue along direction
             while (isOnBoard(r, c)) {
                 if (cells[r][c] == Disc.EMPTY) break;
-                if (cells[r][c] == playerDisc) {
-                    if (hasOpponentBetween) return true; // Valid move
-                    break;
-                }
+                if (cells[r][c] == playerDisc) return true; // Valid move
                 r += dr;
                 c += dc;
             }

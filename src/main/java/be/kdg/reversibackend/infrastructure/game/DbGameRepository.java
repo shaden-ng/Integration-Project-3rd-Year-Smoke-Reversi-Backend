@@ -27,4 +27,9 @@ public class DbGameRepository implements GameRepository {
     public Optional<Game> getGame(GameId gameId) {
         return jpaGameRepository.findById(gameId.id()).map(JpaGameEntity::toDomain);
     }
+
+    @Override
+    public void save(Game game) {
+        jpaGameRepository.save(JpaGameEntity.fromDomain(game));
+    }
 }

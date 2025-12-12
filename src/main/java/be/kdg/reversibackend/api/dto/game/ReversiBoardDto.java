@@ -1,4 +1,4 @@
-package be.kdg.reversibackend.api.dto;
+package be.kdg.reversibackend.api.dto.game;
 
 import be.kdg.reversibackend.domain.board.ReversiBoard;
 import org.jmolecules.ddd.annotation.ValueObject;
