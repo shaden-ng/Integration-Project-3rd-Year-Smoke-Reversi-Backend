@@ -32,7 +32,6 @@ public class GameEventListener {
                         event.lobbyId(), event.playerIds().size());
                 return;
             }
-
             Game game = gameService.addGame(
                     event.playerIds().get(0),
                     event.playerIds().get(1)

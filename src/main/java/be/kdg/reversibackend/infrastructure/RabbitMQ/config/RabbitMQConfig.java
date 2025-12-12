@@ -2,6 +2,7 @@ package be.kdg.reversibackend.infrastructure.RabbitMQ.config;
 
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.support.converter.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,3 +23,4 @@ public class RabbitMQConfig {
         return new JacksonJsonMessageConverter();
     }
 }
+
