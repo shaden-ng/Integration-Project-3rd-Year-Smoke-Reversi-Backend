@@ -6,9 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.Entity;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Entity
 @Getter
@@ -24,20 +22,18 @@ public class ReversiBoard {
         Map<Disc, Integer> counts = new HashMap<>();
         counts.put(Disc.BLACK, 0);
         counts.put(Disc.WHITE, 0);
+        counts.put(Disc.EMPTY, 0);
 
-        for (int row = 0; row < cells.length; row++) {
-            for (int col = 0; col < cells[row].length; col++) {
-                Disc disc = cells[row][col].getDisc();
-                if (disc == Disc.BLACK) {
-                    counts.put(Disc.BLACK, counts.get(Disc.BLACK) + 1);
-                } else if (disc == Disc.WHITE) {
-                    counts.put(Disc.WHITE, counts.get(Disc.WHITE) + 1);
-                }
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                Disc disc = cells[row][col];
+                counts.put(disc, counts.get(disc) + 1);
             }
         }
 
         return counts;
     }
+
 
     public ReversiBoard() {
         this.reversiBoardId = new ReversiBoardId(UUID.randomUUID());

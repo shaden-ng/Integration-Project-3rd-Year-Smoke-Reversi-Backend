@@ -41,11 +41,12 @@ public class GameEventIntegrationTest {
         UUID player1 = UUID.randomUUID();
         UUID player2 = UUID.randomUUID();
         UUID lobbyId = UUID.randomUUID();
+        String playerName1 = player1.toString();
         UUID catalogGameId = UUID.randomUUID();
 
         StartGameRequestEvent event = new StartGameRequestEvent(
                 lobbyId,
-                catalogGameId,
+                catalogGameId,playerName1,
                 List.of(player1, player2)
         );
 

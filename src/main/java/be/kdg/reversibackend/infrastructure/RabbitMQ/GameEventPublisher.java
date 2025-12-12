@@ -33,7 +33,7 @@ public class GameEventPublisher {
                 reversiGameId,
                 game.getGameId().id(),
                 game.getLobbyId(),
-                List.of(game.getBlackPlayer(), game.getWhitePlayer())
+                List.of()
         );
 
         logger.info("Publishing GameStarted event for game instance {}", game.getGameId().id());
@@ -46,38 +46,25 @@ public class GameEventPublisher {
     }
 
     public void publishGameFinished(Game game) {
+        // Determine winner UUID (or null for draw)
         UUID winnerId = null;
-        if (game.getGameStatus() == GameStatus.FINISHED) {
-            Map<Disc, Integer> discCounts = game.getBoard().countDiscs();
-
-            int blackCount = discCounts.get(Disc.BLACK);
-            int whiteCount = discCounts.get(Disc.WHITE);
-
-            logger.info("Game {} finished - Black: {}, White: {}",
-                    game.getGameId().id(), blackCount, whiteCount);
-
-            if (blackCount > whiteCount) {
-                winnerId = game.getBlackPlayer();
-                logger.info("Black player {} wins", winnerId);
-            } else if (whiteCount > blackCount) {
-                winnerId = game.getWhitePlayer();
-                logger.info("White player {} wins", winnerId);
-            } else {
-                logger.info("Game ended in a draw");
-            }
+        if (game.getGameStatus() == GameStatus.FIRST_PLAYER_WIN) {
+            winnerId = game.getBlackPlayer().getPlayerId().id();
+        } else if (game.getGameStatus() == GameStatus.SECOND_PLAYER_WIN) {
+            winnerId = game.getWhitePlayer().getPlayerId().id();
         }
 
         GameFinishedEvent event = new GameFinishedEvent(
                 UUID.randomUUID(),
-                LocalDateTime.now(),
+                game.getEndTime() != null ? game.getEndTime() : LocalDateTime.now(),
                 game.getLobbyId(),
-                reversiGameId,
                 game.getGameId().id(),
+                null,
                 winnerId,
                 game.getGameStatus().name()
         );
 
-        logger.info("Publishing GameFinished event for game instance {} with result {}",
+        logger.info("Publishing GameFinished event for game {} with result {}",
                 game.getGameId().id(), game.getGameStatus().name());
 
         rabbitTemplate.convertAndSend(
@@ -86,6 +73,7 @@ public class GameEventPublisher {
                 event
         );
     }
+
 
     public void publishGameRegistration() {
         GameRegisteredEvent event = new GameRegisteredEvent(

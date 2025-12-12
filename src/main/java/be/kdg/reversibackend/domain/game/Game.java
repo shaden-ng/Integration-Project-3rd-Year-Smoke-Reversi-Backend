@@ -65,9 +65,14 @@ public class Game {
                gameStatus = GameStatus.DRAW;
             }
             endTime = LocalDateTime.now();
+            countBoardDiscs();
             return;
         }
         switchTurn();
+    }
+
+    public void countBoardDiscs() {
+       this.scores = board.countDiscs();
     }
 
 }
