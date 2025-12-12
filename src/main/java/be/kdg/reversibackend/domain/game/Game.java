@@ -20,19 +20,21 @@ public class Game {
     private UUID whitePlayer;
     private Disc currentTurn;
     private GameStatus gameStatus;
-    private int consecutivePasses;  // If both players pass consecutively, the game ends because no further moves are possible.
+    private int consecutivePasses;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
-    public Game(GameId gameId, UUID lobbyId, ReversiBoard board,UUID blackPlayer, UUID whitePlayer) { //only for creating a new game
+    public Game(GameId gameId, UUID lobbyId, ReversiBoard board,UUID blackPlayer, UUID whitePlayer) {
         this.gameId = gameId;
         this.lobbyId = lobbyId;
         this.board = board;
         this.blackPlayer = blackPlayer;
         this.whitePlayer = whitePlayer;
-        this.currentTurn = Disc.BLACK; // black is always first
+        this.currentTurn = Disc.BLACK;
         this.gameStatus = GameStatus.IN_PROGRESS;
         this.startTime = LocalDateTime.now();
         this.endTime = null;
     }
+
+    //TODO create player entity player1 is black and player2 is white and get the lobby
 }

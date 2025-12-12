@@ -38,9 +38,14 @@ dependencies {
     implementation 'org.jmolecules:jmolecules-ddd:1.8.0'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     testImplementation 'org.springframework.boot:spring-boot-testcontainers'
-    testImplementation 'org.testcontainers:rabbitmq'
-    testImplementation 'org.testcontainers:postgresql'
     implementation 'org.postgresql:postgresql:42.7.7'
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+    testImplementation 'org.testcontainers:junit-jupiter:1.19.7'
+    testImplementation 'org.testcontainers:rabbitmq:1.19.7'
+    testImplementation 'org.testcontainers:postgresql:1.19.7'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+
 
 }
 

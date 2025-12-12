@@ -6,7 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.Entity;
 
-import java.util.UUID;
+import java.util.*;
 
 @Entity
 @Getter
@@ -17,7 +17,27 @@ public class ReversiBoard {
     private Cell[][] cells;
     private int[][] directions;
 
-    public ReversiBoard() { // for creating a new game
+
+    public Map<Disc, Integer> countDiscs() {
+        Map<Disc, Integer> counts = new HashMap<>();
+        counts.put(Disc.BLACK, 0);
+        counts.put(Disc.WHITE, 0);
+
+        for (int row = 0; row < cells.length; row++) {
+            for (int col = 0; col < cells[row].length; col++) {
+                Disc disc = cells[row][col].getDisc();
+                if (disc == Disc.BLACK) {
+                    counts.put(Disc.BLACK, counts.get(Disc.BLACK) + 1);
+                } else if (disc == Disc.WHITE) {
+                    counts.put(Disc.WHITE, counts.get(Disc.WHITE) + 1);
+                }
+            }
+        }
+
+        return counts;
+    }
+
+    public ReversiBoard() {
         this.reversiBoardId = new ReversiBoardId(UUID.randomUUID());
         this.cells = new Cell[BOARD_SIZE][BOARD_SIZE];
         for (int r = 0; r < BOARD_SIZE; r++) {
@@ -29,7 +49,6 @@ public class ReversiBoard {
         Disc color1 = swap ? Disc.BLACK : Disc.WHITE;
         Disc color2 = swap ? Disc.WHITE : Disc.BLACK;
 
-        // Initial Reversi setup
         int mid = BOARD_SIZE / 2;
 
         this.cells[mid - 1][mid - 1].placeDisc(color1);
@@ -38,7 +57,6 @@ public class ReversiBoard {
         this.cells[mid - 1][mid].placeDisc(color2);
         this.cells[mid][mid - 1].placeDisc(color2);
 
-        // Initialize directions array
         this.directions = new int[][] {
                 {-1, -1}, {-1, 0}, {-1, 1},
                 {0, -1},           {0, 1},
