@@ -1,16 +1,17 @@
 package be.kdg.reversibackend.infrastructure.converters;
 
-import be.kdg.reversibackend.domain.Cell;
+//import be.kdg.reversibackend.domain.Cell;
+import be.kdg.reversibackend.domain.Disc;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 import tools.jackson.databind.ObjectMapper;
 
 @Converter
-public class CellArrayConverter implements AttributeConverter<Cell[][], String> {
+public class CellArrayConverter implements AttributeConverter<Disc[][], String> {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
-    public String convertToDatabaseColumn(Cell[][] attribute) {
+    public String convertToDatabaseColumn(Disc[][] attribute) {
         try {
             return objectMapper.writeValueAsString(attribute);
         } catch (Exception e) {
@@ -19,9 +20,9 @@ public class CellArrayConverter implements AttributeConverter<Cell[][], String> 
     }
 
     @Override
-    public Cell[][] convertToEntityAttribute(String dbData) {
+    public Disc[][] convertToEntityAttribute(String dbData) {
         try {
-            return objectMapper.readValue(dbData, Cell[][].class);
+            return objectMapper.readValue(dbData, Disc[][].class);
         } catch (Exception e) {
             throw new RuntimeException("Failed to convert JSON to Cell[][]", e);
         }

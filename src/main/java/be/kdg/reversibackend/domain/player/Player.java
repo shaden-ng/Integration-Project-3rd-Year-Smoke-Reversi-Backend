@@ -3,15 +3,13 @@ package be.kdg.reversibackend.domain.player;
 import be.kdg.reversibackend.domain.Disc;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.jmolecules.ddd.annotation.ValueObject;
+import org.jmolecules.ddd.annotation.Entity;
 
-import java.util.UUID;
-
-@ValueObject
+@Entity
 @Getter
 @AllArgsConstructor
 public class Player {
-    private UUID playerId;
+    private PlayerId playerId;
     private String playerName;
     private Disc disc;
 }
