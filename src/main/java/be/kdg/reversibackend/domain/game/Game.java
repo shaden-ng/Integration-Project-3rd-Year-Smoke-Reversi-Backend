@@ -25,7 +25,7 @@ public class Game {
     private Map<Disc, Integer> scores;
     private Disc currentTurn;
     private GameStatus gameStatus;
-    private int consecutivePasses;  // If both players pass consecutively, the game ends because no further moves are possible.
+    private int consecutivePasses;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
@@ -73,9 +73,14 @@ public class Game {
                gameStatus = GameStatus.DRAW;
             }
             endTime = LocalDateTime.now();
+            countBoardDiscs();
             return;
         }
         switchTurn();
+    }
+
+    public void countBoardDiscs() {
+       this.scores = board.countDiscs();
     }
 
 }

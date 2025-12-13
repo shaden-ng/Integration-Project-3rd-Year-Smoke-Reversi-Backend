@@ -7,4 +7,6 @@ import java.util.Optional;
 @Repository
 public interface PlayerRepository {
     Optional<Player> getPlayer(PlayerId playerId);
+    Player addPlayer(Player Player);
+
 }
