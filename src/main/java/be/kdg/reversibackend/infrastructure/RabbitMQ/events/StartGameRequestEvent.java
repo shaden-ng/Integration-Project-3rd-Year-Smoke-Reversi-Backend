@@ -6,8 +6,7 @@ import java.util.UUID;
 public record StartGameRequestEvent(
         UUID lobbyId,
         UUID catalogGameId,
-        String playerName,
+        List<String> playerNames,
         List<UUID> playerIds
 ) {}
 
-//TODO add playernames

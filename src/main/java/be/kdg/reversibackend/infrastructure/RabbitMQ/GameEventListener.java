@@ -37,13 +37,23 @@ public class GameEventListener {
                 return;
             }
 
-            Player player1 = playerService.createPlayer(event.playerName(), Disc.BLACK);
-            Player player2 = playerService.createPlayer(event.playerName(), Disc.WHITE);
+            if (event.playerNames() == null || event.playerNames().size() < 2) {
+                logger.error("Missing or insufficient player names for lobby {}.", event.lobbyId());
+                return;
+            }
+
+            Player player1 = playerService.createPlayer(event.playerNames().get(0), Disc.BLACK);
+            Player player2 = playerService.createPlayer(event.playerNames().get(1), Disc.WHITE);
 
             Game game = gameService.addGame(
                     player1.getPlayerId().id(),
                     player2.getPlayerId().id()
             );
+
+            if (game == null) {
+                logger.error("GameService returned null for game creation in lobby {}", event.lobbyId());
+                return;
+            }
 
             logger.info("Successfully created game {} for lobby {}",
                     game.getGameId().id(), event.lobbyId());

@@ -46,7 +46,6 @@ public class GameEventPublisher {
     }
 
     public void publishGameFinished(Game game) {
-        // Determine winner UUID (or null for draw)
         UUID winnerId = null;
         if (game.getGameStatus() == GameStatus.FIRST_PLAYER_WIN) {
             winnerId = game.getBlackPlayer().getPlayerId().id();
