@@ -44,11 +44,11 @@ public class GameService {
         return dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
     }
 
-//    public Game makeMove(PlayerId playerId, int row, int column) { //todo i think player disc needs to be first set to turn disc in board (player1 = black)
-//        Player player = playerService.getPlayer(playerId);
-//        Game game = dbGameRepository.getActiveGameByPlayer(player);
-//        game.makeMove(player, row, column);
-//        dbGameRepository.save(game);
-//        return game;
-//    }
+    public Game makeMove(PlayerId playerId, int row, int column) { //todo i think player disc needs to be first set to turn disc in board (player1 = black)
+        Player player = playerService.getPlayer(playerId);
+        Game game = dbGameRepository.getActiveGameByPlayer(player);
+        game.makeMove(player, row, column);
+        dbGameRepository.save(game);
+        return game;
+    }
 }
