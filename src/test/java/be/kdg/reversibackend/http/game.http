@@ -5,15 +5,40 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "player1Id": "9c07fd56-3dc6-4b5b-9a42-bf6bb7d9f71e",
-  "player2Id": "9c07fd56-3dc6-4b5b-9a42-bf6bd8d9f71e"
+  "player1Id": "33333333-3333-0000-0000-000000000003",
+  "player2Id": "44444444-4444-0000-0000-000000000004"
 }
 
 > {%
     client.global.set("game_id", response.body.gameId);
  %}
 
+
 ### Get game
 
 GET http://localhost:8082/api/games/{{game_id}}
 Content-Type: application/json
+
+### Black Make a Move
+
+POST http://localhost:8082/api/games/{{game_id}}/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "33333333-3333-0000-0000-000000000003",
+  "row": 5,
+  "column": 3
+}
+
+### White Make a Move
+
+POST http://localhost:8082/api/games/{{game_id}}/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "44444444-4444-0000-0000-000000000004",
+  "row": 3,
+  "column": 2
+}

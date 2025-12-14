@@ -46,7 +46,7 @@ public class Game {
         Disc playerDisc = player.getDisc();
 
         if (playerDisc != currentTurn) {
-            throw new InvalidMoveException("Not this player's turn current turn is: " + currentTurn.toString());
+            throw new InvalidMoveException("Not this player's turn. Current turn is: " + currentTurn.toString());
         }
 
         board.placeDiscAndFlip(playerDisc, row, column);
