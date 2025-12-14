@@ -1,4 +1,4 @@
-package be.kdg.reversibackend.api.dto;
+package be.kdg.reversibackend.api.dto.game;
 
 import jakarta.validation.constraints.NotNull;
 import org.jmolecules.ddd.annotation.ValueObject;

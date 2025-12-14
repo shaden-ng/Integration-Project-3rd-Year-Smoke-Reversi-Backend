@@ -5,10 +5,13 @@ import be.kdg.reversibackend.domain.game.Game;
 import be.kdg.reversibackend.domain.game.GameId;
 import be.kdg.reversibackend.domain.game.GameStatus;
 import be.kdg.reversibackend.infrastructure.board.jpa.JpaBoardEntity;
+import be.kdg.reversibackend.infrastructure.player.jpa.JpaPlayerEntity;
 import jakarta.persistence.*;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 @Entity
@@ -19,14 +22,24 @@ public class JpaGameEntity {
     private UUID gameId;
     @Column(nullable = false)
     private UUID lobbyId;
+
     @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "board_id", nullable = false)
     private JpaBoardEntity board;
-    @Column(nullable = false)
-    private UUID blackPlayer;
-    @Column(nullable = false)
-    private UUID whitePlayer;
 
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "black_player", nullable = false)
+    private JpaPlayerEntity blackPlayer;
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "white_player", nullable = false)
+    private JpaPlayerEntity whitePlayer;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "game_scores", joinColumns = @JoinColumn(name = "game_id"))
+    @MapKeyColumn(name = "disc")
+    @Column(name = "score")
+    @Enumerated(EnumType.STRING)
+    private Map<Disc, Integer> scores = new HashMap<>();
 
     @Enumerated(EnumType.STRING)
     private Disc currentTurn;
@@ -38,12 +51,13 @@ public class JpaGameEntity {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
-    public JpaGameEntity(UUID gameId, UUID lobbyId, JpaBoardEntity board, UUID blackPlayer, UUID whitePlayer, Disc currentTurn, GameStatus gameStatus, int consecutivePasses, LocalDateTime startTime, LocalDateTime endTime) {
+    public JpaGameEntity(UUID gameId, UUID lobbyId, JpaBoardEntity board, JpaPlayerEntity blackPlayer, JpaPlayerEntity whitePlayer, Map<Disc, Integer> scores, Disc currentTurn, GameStatus gameStatus, int consecutivePasses, LocalDateTime startTime, LocalDateTime endTime) {
         this.gameId = gameId;
         this.lobbyId = lobbyId;
         this.board = board;
         this.blackPlayer = blackPlayer;
         this.whitePlayer = whitePlayer;
+        this.scores = scores;
         this.currentTurn = currentTurn;
         this.gameStatus = gameStatus;
         this.consecutivePasses = consecutivePasses;
@@ -60,8 +74,9 @@ public class JpaGameEntity {
                 game.getGameId().id(),
                 game.getLobbyId(),
                 JpaBoardEntity.fromDomain(game.getBoard()),
-                game.getBlackPlayer(),
-                game.getWhitePlayer(),
+                JpaPlayerEntity.fromDomain(game.getBlackPlayer()),
+                JpaPlayerEntity.fromDomain(game.getWhitePlayer()),
+                game.getScores(),
                 game.getCurrentTurn(),
                 game.getGameStatus(),
                 game.getConsecutivePasses(),
@@ -78,8 +93,9 @@ public class JpaGameEntity {
                 new GameId(gameId),
                 lobbyId,
                 board.toDomain(),
-                blackPlayer,
-                whitePlayer,
+                blackPlayer.toDomain(),
+                whitePlayer.toDomain(),
+                scores,
                 currentTurn,
                 gameStatus,
                 consecutivePasses,

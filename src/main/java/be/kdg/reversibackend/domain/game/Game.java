@@ -2,11 +2,13 @@ package be.kdg.reversibackend.domain.game;
 
 import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.board.ReversiBoard;
+import be.kdg.reversibackend.domain.player.Player;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.UUID;
 
 @AggregateRoot
@@ -16,15 +18,16 @@ public class Game {
     private GameId gameId;
     private UUID lobbyId;
     private ReversiBoard board;
-    private UUID blackPlayer;
-    private UUID whitePlayer;
+    private Player blackPlayer;
+    private Player whitePlayer;
+    private Map<Disc, Integer> scores;
     private Disc currentTurn;
     private GameStatus gameStatus;
-    private int consecutivePasses;  // If both players pass consecutively, the game ends because no further moves are possible.
+    private int consecutivePasses;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
-    public Game(GameId gameId, UUID lobbyId, ReversiBoard board,UUID blackPlayer, UUID whitePlayer) { //only for creating a new game
+    public Game(GameId gameId, UUID lobbyId, ReversiBoard board, Player blackPlayer, Player whitePlayer) { //only for creating a new game
         this.gameId = gameId;
         this.lobbyId = lobbyId;
         this.board = board;
@@ -35,4 +38,41 @@ public class Game {
         this.startTime = LocalDateTime.now();
         this.endTime = null;
     }
+
+    public void makeMove(Player player, int row, int column) {
+        Disc playerDisc = player.getDisc();
+        board.placeDiscAndFlip(playerDisc, row, column);
+        switchTurn();
+    }
+
+    private void switchTurn() {
+        if (currentTurn == Disc.BLACK) {
+            currentTurn = Disc.WHITE;
+        } else if (currentTurn == Disc.WHITE) {
+            currentTurn = Disc.BLACK;
+        }
+    }
+
+    public void pass() {
+        consecutivePasses++;
+        // Check if game is over (passes = 2)
+        if (consecutivePasses >= 2) {
+            if(scores.get(Disc.BLACK) > scores.get(Disc.WHITE)) {
+                gameStatus = GameStatus.FIRST_PLAYER_WIN;
+            } else if (scores.get(Disc.WHITE) > scores.get(Disc.BLACK)) {
+                gameStatus = GameStatus.SECOND_PLAYER_WIN;
+            } else {
+               gameStatus = GameStatus.DRAW;
+            }
+            endTime = LocalDateTime.now();
+            countBoardDiscs();
+            return;
+        }
+        switchTurn();
+    }
+
+    public void countBoardDiscs() {
+       this.scores = board.countDiscs();
+    }
+
 }
