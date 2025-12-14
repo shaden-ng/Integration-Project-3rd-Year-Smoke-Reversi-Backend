@@ -39,11 +39,8 @@ public class GameController {
 
     @PostMapping("/{id}/moves")
     public ResponseEntity<GameDto> makeMove(@RequestBody MoveDto dto) {
-        PlayerId player1Id = new PlayerId(UUID.fromString(dto.id()));
-//        PlayerId player2Id = new PlayerId(dto.player2Id());
-
-        final Game game = gameService.makeMove(player1Id, dto.row(), dto.column());
-
+        PlayerId playerId = new PlayerId(UUID.fromString(dto.id()));
+        final Game game = gameService.makeMove(playerId, dto.row(), dto.column());
         return ResponseEntity.ok(GameDto.fromDomain(game));
     }
 }
