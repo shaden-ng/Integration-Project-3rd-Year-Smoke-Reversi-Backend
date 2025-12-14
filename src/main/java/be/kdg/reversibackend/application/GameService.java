@@ -25,7 +25,22 @@ public class GameService {
         this.playerService = playerService;
     }
 
-    public Game addGame(UUID player1Id, UUID player2Id) {
+    //for stand alone game only !!!!
+    public Game addGame() {
+        // Create new board in db
+        ReversiBoard board = boardService.createBoard();
+
+        Player player1 = playerService.getPlayer(new PlayerId(UUID.fromString("11111111-1111-0000-0000-000000000001")));
+        Player player2 = playerService.getPlayer(new PlayerId(UUID.fromString("22222222-2222-0000-0000-000000000002")));
+
+        GameId gameId = new GameId(UUID.randomUUID());
+        Game game = new Game(gameId, null, board, player1, player2);
+
+        dbGameRepository.addGame(game);
+        return game;
+    }
+
+    public Game addGameFromPlatform(UUID lobbyId, UUID player1Id, UUID player2Id) {
         // Create new board in db
         ReversiBoard board = boardService.createBoard();
 
@@ -33,7 +48,6 @@ public class GameService {
         Player player2 = playerService.getPlayer(new PlayerId(player2Id));
 
         GameId gameId = new GameId(UUID.randomUUID());
-        UUID lobbyId = UUID.randomUUID(); //TODO ask sean why and how
         Game game = new Game(gameId, lobbyId, board, player1, player2);
 
         dbGameRepository.addGame(game);
@@ -44,11 +58,11 @@ public class GameService {
         return dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
     }
 
-//    public Game makeMove(PlayerId playerId, int row, int column) { //todo i think player disc needs to be first set to turn disc in board (player1 = black)
-//        Player player = playerService.getPlayer(playerId);
-//        Game game = dbGameRepository.getActiveGameByPlayer(player);
-//        game.makeMove(player, row, column);
-//        dbGameRepository.save(game);
-//        return game;
-//    }
+    public Game makeMove(PlayerId playerId, int row, int column) { //todo check after frontend linked if correct implementation (rules)
+        Player player = playerService.getPlayer(playerId);
+        Game game = dbGameRepository.getActiveGameByPlayer(player);
+        game.makeMove(player, row, column);
+        dbGameRepository.save(game);
+        return game;
+    }
 }

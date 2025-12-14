@@ -1,10 +1,11 @@
 package be.kdg.reversibackend.api;
 
 import be.kdg.reversibackend.api.dto.game.GameDto;
-import be.kdg.reversibackend.api.dto.game.NewGameDto;
+import be.kdg.reversibackend.api.dto.game.MoveDto;
 import be.kdg.reversibackend.application.GameService;
 import be.kdg.reversibackend.domain.game.Game;
 import be.kdg.reversibackend.domain.game.GameId;
+import be.kdg.reversibackend.domain.player.PlayerId;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,13 +21,10 @@ public class GameController {
         this.gameService = gameService;
     }
 
+    // stand alone game only !!! ( = NOT FROM GAME PLATFORM)
     @PostMapping
-    public ResponseEntity<GameDto> addGame(@RequestBody NewGameDto dto) {
-//        PlayerId player1Id = new PlayerId(dto.player1Id());
-//        PlayerId player2Id = new PlayerId(dto.player2Id());
-
-        final Game game = gameService.addGame(dto.player1Id(), dto.player2Id());
-
+    public ResponseEntity<GameDto> createNewGame() {
+        final Game game = gameService.addGame();
         return ResponseEntity.status(HttpStatus.CREATED).body(GameDto.fromDomain(game));
     }
 
@@ -39,13 +37,10 @@ public class GameController {
         );
     }
 
-//    @PostMapping("/{id}/moves")
-//    public ResponseEntity<GameDto> makeMove(@RequestBody MoveDto dto) {
-//        PlayerId player1Id = new PlayerId(UUID.fromString(dto.id()));
-////        PlayerId player2Id = new PlayerId(dto.player2Id());
-//
-//        final Game game = gameService.makeMove(player1Id, dto.row(), dto.column());
-//
-//        return ResponseEntity.ok(GameDto.fromDomain(game));
-//    }
+    @PostMapping("/{id}/moves")
+    public ResponseEntity<GameDto> makeMove(@RequestBody MoveDto dto) {
+        PlayerId playerId = new PlayerId(UUID.fromString(dto.id()));
+        final Game game = gameService.makeMove(playerId, dto.row(), dto.column());
+        return ResponseEntity.ok(GameDto.fromDomain(game));
+    }
 }

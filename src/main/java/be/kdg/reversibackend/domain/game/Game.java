@@ -2,6 +2,7 @@ package be.kdg.reversibackend.domain.game;
 
 import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.board.ReversiBoard;
+import be.kdg.reversibackend.domain.exceptions.InvalidMoveException;
 import be.kdg.reversibackend.domain.player.Player;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -33,6 +34,7 @@ public class Game {
         this.board = board;
         this.blackPlayer = blackPlayer;
         this.whitePlayer = whitePlayer;
+        this.scores = Map.of(Disc.BLACK,2, Disc.WHITE, 2);
         this.currentTurn = Disc.BLACK; // black is always first
         this.gameStatus = GameStatus.IN_PROGRESS;
         this.startTime = LocalDateTime.now();
@@ -41,6 +43,11 @@ public class Game {
 
     public void makeMove(Player player, int row, int column) {
         Disc playerDisc = player.getDisc();
+
+        if (playerDisc != currentTurn) {
+            throw new InvalidMoveException("Not this player's turn. Current turn is: " + currentTurn.toString());
+        }
+
         board.placeDiscAndFlip(playerDisc, row, column);
         switchTurn();
     }

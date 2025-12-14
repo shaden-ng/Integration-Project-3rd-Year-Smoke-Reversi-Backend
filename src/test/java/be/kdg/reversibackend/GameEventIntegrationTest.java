@@ -81,7 +81,7 @@ public class GameEventIntegrationTest {
         when(mockId.id()).thenReturn(UUID.randomUUID());
         when(mockGame.getGameId()).thenReturn(mockId);
 
-        when(gameService.addGame(player1Id, player2Id)).thenReturn(mockGame);
+        when(gameService.addGameFromPlatform(lobbyId, player1Id, player2Id)).thenReturn(mockGame);
 
         // Act
         rabbitTemplate.convertAndSend(
@@ -95,7 +95,7 @@ public class GameEventIntegrationTest {
 
         // Assert
         verify(gameService, times(1))
-                .addGame(player1Id, player2Id);
+                .addGameFromPlatform(lobbyId, player1Id, player2Id);
 
         verify(gameEventPublisher, times(1))
                 .publishGameStarted(mockGame);
