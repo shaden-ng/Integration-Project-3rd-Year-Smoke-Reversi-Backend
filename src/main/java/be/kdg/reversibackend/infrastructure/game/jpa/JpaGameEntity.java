@@ -37,7 +37,7 @@ public class JpaGameEntity {
     @CollectionTable(name = "game_scores", joinColumns = @JoinColumn(name = "game_id"))
     @MapKeyColumn(name = "disc")
     @Column(name = "score")
-    @Enumerated(EnumType.STRING)
+    @MapKeyEnumerated(EnumType.STRING)
     private Map<Disc, Integer> scores = new HashMap<>();
 
     @Enumerated(EnumType.STRING)
