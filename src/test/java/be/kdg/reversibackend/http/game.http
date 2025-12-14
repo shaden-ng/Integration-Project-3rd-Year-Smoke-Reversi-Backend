@@ -4,11 +4,6 @@ POST http://localhost:8082/api/games
 Content-Type: application/json
 Accept: application/json
 
-{
-  "player1Id": "33333333-3333-0000-0000-000000000003",
-  "player2Id": "44444444-4444-0000-0000-000000000004"
-}
-
 > {%
     client.global.set("game_id", response.body.gameId);
  %}
@@ -27,8 +22,8 @@ Accept: application/json
 
 {
   "id": "33333333-3333-0000-0000-000000000003",
-  "row": 5,
-  "column": 3
+  "row": 3,
+  "column": 2
 }
 
 ### White Make a Move
@@ -39,6 +34,6 @@ Accept: application/json
 
 {
   "id": "44444444-4444-0000-0000-000000000004",
-  "row": 3,
+  "row": 4,
   "column": 2
 }

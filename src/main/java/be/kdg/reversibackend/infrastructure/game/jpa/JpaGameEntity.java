@@ -20,7 +20,6 @@ import java.util.UUID;
 public class JpaGameEntity {
     @Id
     private UUID gameId;
-    @Column(nullable = false)
     private UUID lobbyId;
 
     @OneToOne(fetch = FetchType.EAGER)
