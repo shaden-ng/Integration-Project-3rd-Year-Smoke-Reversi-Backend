@@ -48,7 +48,14 @@ public class Game {
             throw new InvalidMoveException("Not this player's turn. Current turn is: " + currentTurn.toString());
         }
 
+        if (!board.hasValidMoves(player.getDisc())) {
+            pass(player);
+            return; // no move should be made
+        }
+
         board.placeDiscAndFlip(playerDisc, row, column);
+        consecutivePasses = 0;
+        countBoardDiscs();
         switchTurn();
     }
 
@@ -60,22 +67,34 @@ public class Game {
         }
     }
 
-    public void pass() {
-        consecutivePasses++;
-        // Check if game is over (passes = 2)
-        if (consecutivePasses >= 2) {
-            if(scores.get(Disc.BLACK) > scores.get(Disc.WHITE)) {
-                gameStatus = GameStatus.FIRST_PLAYER_WIN;
-            } else if (scores.get(Disc.WHITE) > scores.get(Disc.BLACK)) {
-                gameStatus = GameStatus.SECOND_PLAYER_WIN;
-            } else {
-               gameStatus = GameStatus.DRAW;
-            }
-            endTime = LocalDateTime.now();
-            countBoardDiscs();
-            return;
+    public void pass(Player player) {
+        if (player.getDisc() != currentTurn) {
+            throw new InvalidMoveException("Not this player's turn, current turn is: " + currentTurn.toString());
         }
+
+        if (board.hasValidMoves(currentTurn)) {
+            throw new InvalidMoveException("Cannot pass when a valid move exists! Current turn:  " + currentTurn.toString());
+        }
+
+        consecutivePasses++;
+        if (consecutivePasses >= 2) { // Check if game is over (passes = 2)
+            endGame();
+        }
+
         switchTurn();
+    }
+
+    private void endGame() {
+        countBoardDiscs();
+
+        if(scores.get(Disc.BLACK) > scores.get(Disc.WHITE)) {
+            gameStatus = GameStatus.FIRST_PLAYER_WIN;
+        } else if (scores.get(Disc.WHITE) > scores.get(Disc.BLACK)) {
+            gameStatus = GameStatus.SECOND_PLAYER_WIN;
+        } else {
+            gameStatus = GameStatus.DRAW;
+        }
+        endTime = LocalDateTime.now();
     }
 
     public void countBoardDiscs() {

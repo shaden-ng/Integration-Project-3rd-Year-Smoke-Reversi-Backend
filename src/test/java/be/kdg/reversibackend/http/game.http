@@ -37,3 +37,32 @@ Accept: application/json
   "row": 4,
   "column": 2
 }
+
+### Get game that should pass next turn
+
+GET http://localhost:8082/api/games/22222222-2222-2222-2222-222222222222
+Content-Type: application/json
+
+### Black Make a Move
+
+POST http://localhost:8082/api/games/22222222-2222-2222-2222-222222222222/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "55555555-5555-0000-0000-000000000005",
+  "row": 3,
+  "column": 0
+}
+
+### Whote Make a Move (should be pass)
+
+POST http://localhost:8082/api/games/22222222-2222-2222-2222-222222222222/moves
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "66666666-6666-0000-0000-000000000006",
+  "row": 3,
+  "column": 1
+}
