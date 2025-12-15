@@ -124,12 +124,12 @@ public class ReversiBoard {
         return r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE;
     }
 
-    public List<int[]> getValidMoves(Disc player) {
+    public List<int[]> getValidMoves(Disc disc) {
         List<int[]> validMoves = new ArrayList<>();
 
         for (int r = 0; r < BOARD_SIZE; r++) {
             for (int c = 0; c < BOARD_SIZE; c++) {
-                if (cells[r][c] == Disc.EMPTY && canFlip(player, r, c)) {
+                if (cells[r][c] == Disc.EMPTY && canFlip(disc, r, c)) {
                     validMoves.add(new int[]{r, c});
                 }
             }
@@ -166,5 +166,16 @@ public class ReversiBoard {
         }
 
         return false; // No flips found
+    }
+
+    public boolean hasValidMoves(Disc disc) {
+        for (int r = 0; r < BOARD_SIZE; r++) {
+            for (int c = 0; c < BOARD_SIZE; c++) {
+                if (cells[r][c] == Disc.EMPTY && canFlip(disc, r, c)) {
+                    return true; // at least one legal move exists
+                }
+            }
+        }
+        return false; // no legal moves
     }
 }

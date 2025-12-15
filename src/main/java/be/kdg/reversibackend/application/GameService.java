@@ -60,9 +60,27 @@ public class GameService {
 
     public Game makeMove(PlayerId playerId, int row, int column) { //todo check after frontend linked if correct implementation (rules)
         Player player = playerService.getPlayer(playerId);
-        Game game = dbGameRepository.getActiveGameByPlayer(player);
-        game.makeMove(player, row, column);
+        Game game = dbGameRepository.getActiveGameByPlayer(player); // maybe better to just include the gameId
+
+//        if (game.getBoard().hasValidMoves(player.getDisc())) {
+            game.makeMove(player, row, column);
+//        }else{
+//            pass(player);
+//        }
+
         dbGameRepository.save(game);
         return game;
     }
+
+//    private void pass(Player player) {
+//        Game game = dbGameRepository.getActiveGameByPlayer(player); // maybe better to just include the gameId
+//
+//        Player curretPlayer = game.getBlackPlayer().getPlayerId().equals(player.getPlayerId())
+//                ? game.getBlackPlayer()
+//                : game.getWhitePlayer();
+//
+//        game.pass(curretPlayer);
+//
+////        dbGameRepository.save(game);
+//    }
 }
