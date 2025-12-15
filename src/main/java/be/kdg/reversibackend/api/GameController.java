@@ -7,7 +7,6 @@ import be.kdg.reversibackend.application.GameService;
 import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.game.Game;
 import be.kdg.reversibackend.domain.game.GameId;
-import be.kdg.reversibackend.domain.player.Player;
 import be.kdg.reversibackend.domain.player.PlayerId;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,11 +19,9 @@ import java.util.UUID;
 @RequestMapping("/api/games")
 public class GameController {
     private final GameService gameService;
-    private final BoardService boardService;
 
-    public GameController(GameService gameService, BoardService boardService) {
+    public GameController(GameService gameService) {
         this.gameService = gameService;
-        this.boardService = boardService;
     }
 
     // stand alone game only !!! ( = NOT FROM GAME PLATFORM)
