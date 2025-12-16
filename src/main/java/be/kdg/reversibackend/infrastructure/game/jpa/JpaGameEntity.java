@@ -26,10 +26,11 @@ public class JpaGameEntity {
     @JoinColumn(name = "board_id", nullable = false)
     private JpaBoardEntity board;
 
-    @OneToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "black_player", nullable = false)
     private JpaPlayerEntity blackPlayer;
-    @OneToOne(fetch = FetchType.EAGER)
+
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "white_player", nullable = false)
     private JpaPlayerEntity whitePlayer;
 

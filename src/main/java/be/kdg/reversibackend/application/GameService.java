@@ -58,16 +58,12 @@ public class GameService {
         return dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
     }
 
-    public Game makeMove(PlayerId playerId, int row, int column) { //todo check after frontend linked if correct implementation (rules)
+    public Game makeMove(GameId gameId, PlayerId playerId, int row, int column) {
+        Game game = dbGameRepository.getGame(gameId)
+                .orElseThrow(() -> new NotFoundException("Game not found: " + gameId));
         Player player = playerService.getPlayer(playerId);
-        Game game = dbGameRepository.getActiveGameByPlayer(player); // maybe better to just include the gameId
 
-//        if (game.getBoard().hasValidMoves(player.getDisc())) {
-            game.makeMove(player, row, column);
-//        }else{
-//            pass(player);
-//        }
-
+        game.makeMove(player, row, column);
         dbGameRepository.save(game);
         return game;
     }
