@@ -2,7 +2,6 @@ package be.kdg.reversibackend.api;
 
 import be.kdg.reversibackend.api.dto.game.GameDto;
 import be.kdg.reversibackend.api.dto.game.MoveDto;
-import be.kdg.reversibackend.application.BoardService;
 import be.kdg.reversibackend.application.GameService;
 import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.game.Game;
@@ -41,9 +40,10 @@ public class GameController {
     }
 
     @PostMapping("/{id}/moves")
-    public ResponseEntity<GameDto> makeMove(@RequestBody MoveDto dto) {
+    public ResponseEntity<GameDto> makeMove(@PathVariable UUID id, @RequestBody MoveDto dto) {
         PlayerId playerId = new PlayerId(UUID.fromString(dto.id()));
-        final Game game = gameService.makeMove(playerId, dto.row(), dto.column());
+        GameId gameId = new GameId(id);
+        final Game game = gameService.makeMove(gameId, playerId, dto.row(), dto.column());
         return ResponseEntity.ok(GameDto.fromDomain(game));
     }
 

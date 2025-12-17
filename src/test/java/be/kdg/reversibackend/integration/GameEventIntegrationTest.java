@@ -1,4 +1,4 @@
-package be.kdg.reversibackend;
+package be.kdg.reversibackend.integration;
 
 import be.kdg.reversibackend.application.GameService;
 // FIX: Import PlayerService and other necessary domain objects for mocking
@@ -22,7 +22,6 @@ import static org.mockito.ArgumentMatchers.eq;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.*;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.*;
 
