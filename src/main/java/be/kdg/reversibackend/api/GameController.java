@@ -2,7 +2,6 @@ package be.kdg.reversibackend.api;
 
 import be.kdg.reversibackend.api.dto.game.GameDto;
 import be.kdg.reversibackend.api.dto.game.MoveDto;
-import be.kdg.reversibackend.application.BoardService;
 import be.kdg.reversibackend.application.GameService;
 import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.game.Game;
