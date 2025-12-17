@@ -66,7 +66,7 @@ public class ReversiBoard {
 
     public void placeDiscAndFlip(Disc playerDisc, int row, int column) {
         if (cells[row][column] != Disc.EMPTY) {
-            throw new InvalidMoveException("Invalid move: Cell is not empty");
+            throw new InvalidMoveException("Cell is not empty");
         }
 
         Disc opponent = playerDisc.opposite();
@@ -107,7 +107,7 @@ public class ReversiBoard {
         }
 
         if (!validMove) {
-            throw new InvalidMoveException("Invalid move: no discs flipped");
+            throw new InvalidMoveException("No discs will be flipped");
         }
 
         // Place disc

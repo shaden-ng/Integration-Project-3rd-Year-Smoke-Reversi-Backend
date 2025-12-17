@@ -2,10 +2,10 @@ package be.kdg.reversibackend.domain.exceptions;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-@ControllerAdvice
+@RestControllerAdvice
 public class GameExceptionsHandler {
 
     @ExceptionHandler(NotFoundException.class)
@@ -14,7 +14,7 @@ public class GameExceptionsHandler {
     }
 
     @ExceptionHandler(InvalidMoveException.class)
-    public ResponseEntity<String> handleInvalidMove(NotFoundException ex) {
+    public ResponseEntity<String> handleInvalidMove(InvalidMoveException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 }
