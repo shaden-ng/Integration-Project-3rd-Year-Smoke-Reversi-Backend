@@ -101,4 +101,13 @@ public class Game {
        this.scores = board.countDiscs();
     }
 
+    public String getWinner() {
+        return switch (gameStatus) {
+            case FIRST_PLAYER_WIN -> "BLACK";
+            case SECOND_PLAYER_WIN -> "WHITE";
+            case DRAW -> "DRAW";
+            default -> null;
+        };
+    }
+
 }
