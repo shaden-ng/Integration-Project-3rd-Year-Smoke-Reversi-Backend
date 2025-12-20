@@ -56,6 +56,12 @@ public class Game {
         board.placeDiscAndFlip(playerDisc, row, column);
         consecutivePasses = 0;
         countBoardDiscs();
+
+        if (board.isFull()) {
+            endGame();
+            return;
+        }
+
         switchTurn();
     }
 
