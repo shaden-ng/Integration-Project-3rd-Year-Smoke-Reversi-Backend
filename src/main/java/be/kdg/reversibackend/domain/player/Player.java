@@ -12,4 +12,5 @@ public class Player {
     private PlayerId playerId;
     private String playerName;
     private Disc disc;
+    private boolean isAI;
 }

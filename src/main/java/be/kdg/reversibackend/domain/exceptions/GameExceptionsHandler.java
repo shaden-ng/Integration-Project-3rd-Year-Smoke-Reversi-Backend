@@ -14,7 +14,12 @@ public class GameExceptionsHandler {
     }
 
     @ExceptionHandler(InvalidMoveException.class)
-    public ResponseEntity<String> handleInvalidMove(InvalidMoveException ex) {
+    public ResponseEntity<String> handleInvalidMoveException(InvalidMoveException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(AiPlayerException.class)
+    public ResponseEntity<String> handleAiPlayerException(AiPlayerException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 }

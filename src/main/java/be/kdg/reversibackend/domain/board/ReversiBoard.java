@@ -178,4 +178,16 @@ public class ReversiBoard {
         }
         return false; // no legal moves
     }
+
+    public boolean isFull() {
+        for (int r = 0; r < BOARD_SIZE; r++) {
+            for (int c = 0; c < BOARD_SIZE; c++) {
+                if (cells[r][c] == Disc.EMPTY) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
 }

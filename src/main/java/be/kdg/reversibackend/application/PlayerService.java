@@ -24,11 +24,12 @@ public class PlayerService {
     }
 
 
-    public Player createPlayer(String playerName, Disc disc) {
+    public Player createPlayer(String playerName, Disc disc, boolean isAI) {
         Player player = new Player(
                 new PlayerId(UUID.randomUUID()),
                 playerName,
-                disc
+                disc,
+                isAI
         );
         return dbPlayerRepository.addPlayer(player);
     }}

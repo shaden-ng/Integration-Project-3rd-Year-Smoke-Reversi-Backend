@@ -55,7 +55,7 @@ Accept: application/json
   "column": 0
 }
 
-### Whote Make a Move (should be pass)
+### White Make a Move (should be pass)
 
 POST http://localhost:8082/api/games/22222222-2222-2222-2222-222222222222/moves
 Content-Type: application/json

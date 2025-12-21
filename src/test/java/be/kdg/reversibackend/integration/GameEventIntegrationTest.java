@@ -72,8 +72,8 @@ public class GameEventIntegrationTest {
         Player mockPlayer2 = mock(Player.class);
         when(mockPlayer2.getPlayerId()).thenReturn(mockPlayerId2);
 
-        when(playerService.createPlayer(eq(playerName1), any())).thenReturn(mockPlayer1);
-        when(playerService.createPlayer(eq(playerName2), any())).thenReturn(mockPlayer2);
+        when(playerService.createPlayer(eq(playerName1), any(), false)).thenReturn(mockPlayer1);
+        when(playerService.createPlayer(eq(playerName2), any(), false)).thenReturn(mockPlayer2);
 
         Game mockGame = mock(Game.class);
         GameId mockId = mock(GameId.class);

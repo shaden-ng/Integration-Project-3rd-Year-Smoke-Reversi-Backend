@@ -2,6 +2,7 @@ package be.kdg.reversibackend.api;
 
 import be.kdg.reversibackend.api.dto.game.GameDto;
 import be.kdg.reversibackend.api.dto.game.MoveDto;
+import be.kdg.reversibackend.api.dto.game.NewAIGameDto;
 import be.kdg.reversibackend.application.GameService;
 import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.game.Game;
@@ -30,6 +31,12 @@ public class GameController {
         return ResponseEntity.status(HttpStatus.CREATED).body(GameDto.fromDomain(game));
     }
 
+    @PostMapping("/ai")
+    public ResponseEntity<GameDto> createNewGameAgainstAi(@RequestBody NewAIGameDto dto) {
+        final Game game = gameService.addGameAgainstAi(dto.playerId());
+        return ResponseEntity.status(HttpStatus.CREATED).body(GameDto.fromDomain(game));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<GameDto> getGame(@PathVariable UUID id) {
         return ResponseEntity.ok(
@@ -44,6 +51,12 @@ public class GameController {
         PlayerId playerId = new PlayerId(UUID.fromString(dto.id()));
         GameId gameId = new GameId(id);
         final Game game = gameService.makeMove(gameId, playerId, dto.row(), dto.column());
+        return ResponseEntity.ok(GameDto.fromDomain(game));
+    }
+
+    @PostMapping("/{id}/ai-moves")
+    public ResponseEntity<GameDto> makeAiMove(@PathVariable UUID id) {
+        final Game game = gameService.makeAiMove(id);
         return ResponseEntity.ok(GameDto.fromDomain(game));
     }
 

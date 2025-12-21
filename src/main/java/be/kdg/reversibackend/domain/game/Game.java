@@ -10,6 +10,7 @@ import org.jmolecules.ddd.annotation.AggregateRoot;
 
 import java.time.LocalDateTime;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 @AggregateRoot
@@ -56,6 +57,12 @@ public class Game {
         board.placeDiscAndFlip(playerDisc, row, column);
         consecutivePasses = 0;
         countBoardDiscs();
+
+        if (board.isFull()) {
+            endGame();
+            return;
+        }
+
         switchTurn();
     }
 
@@ -79,6 +86,7 @@ public class Game {
         consecutivePasses++;
         if (consecutivePasses >= 2) { // Check if game is over (passes = 2)
             endGame();
+            return;
         }
 
         switchTurn();
@@ -108,6 +116,16 @@ public class Game {
             case DRAW -> "DRAW";
             default -> null;
         };
+    }
+
+    public Optional<Player> getAiPlayer() {
+        if (blackPlayer.isAI()) {
+            return Optional.of(blackPlayer);
+        } else if (whitePlayer.isAI()) {
+            return Optional.of(whitePlayer);
+        } else  {
+            return Optional.empty();
+        }
     }
 
 }

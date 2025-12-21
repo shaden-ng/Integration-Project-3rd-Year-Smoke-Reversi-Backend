@@ -42,8 +42,8 @@ public class GameEventListener {
                 return;
             }
 
-            Player player1 = playerService.createPlayer(event.playerNames().get(0), Disc.BLACK);
-            Player player2 = playerService.createPlayer(event.playerNames().get(1), Disc.WHITE);
+            Player player1 = playerService.createPlayer(event.playerNames().get(0), Disc.BLACK, false);
+            Player player2 = playerService.createPlayer(event.playerNames().get(1), Disc.WHITE, false);
 
             Game game = gameService.addGameFromPlatform(
                     event.lobbyId(),
