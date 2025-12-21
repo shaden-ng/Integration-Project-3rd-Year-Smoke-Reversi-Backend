@@ -1,6 +1,10 @@
 package be.kdg.reversibackend.application;
 
+import be.kdg.reversibackend.api.dto.ai.AiPlayerRequest;
+import be.kdg.reversibackend.api.dto.ai.AiPlayerResponse;
+import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.board.ReversiBoard;
+import be.kdg.reversibackend.domain.exceptions.AiPlayerException;
 import be.kdg.reversibackend.domain.exceptions.NotFoundException;
 import be.kdg.reversibackend.domain.game.Game;
 import be.kdg.reversibackend.domain.game.GameId;
@@ -18,14 +22,16 @@ public class GameService {
     private final GameRepository dbGameRepository;
     private final BoardService boardService;
     private final PlayerService playerService;
+    private final AiPlayerService aiPlayerService;
 
-    public GameService(GameRepository dbGameRepository, BoardService boardService, PlayerService playerService) {
+    public GameService(GameRepository dbGameRepository, BoardService boardService, PlayerService playerService, AiPlayerService aiPlayerService) {
         this.dbGameRepository = dbGameRepository;
         this.boardService = boardService;
         this.playerService = playerService;
+        this.aiPlayerService = aiPlayerService;
     }
 
-    //for stand alone game only !!!!
+    //for stand alone 1v1 game only !!!!
     public Game addGame() {
         // Create new board in db
         ReversiBoard board = boardService.createBoard();
@@ -39,6 +45,20 @@ public class GameService {
         dbGameRepository.addGame(game);
         return game;
     }
+
+    //for stand alone 1v1 game only !!!!
+    public Game addGameAgainstAi(UUID playerId) {
+        ReversiBoard board = boardService.createBoard();
+        Player player1 = playerService.getPlayer(new PlayerId(playerId));
+        Player player2 = playerService.createPlayer("Computer", Disc.WHITE, true); //ai player
+
+        GameId gameId = new GameId(UUID.randomUUID());
+        Game game = new Game(gameId, null, board, player1, player2);
+
+        dbGameRepository.addGame(game);
+        return game;
+    }
+
 
     public Game addGameFromPlatform(UUID lobbyId, UUID player1Id, UUID player2Id) {
         // Create new board in db
@@ -61,26 +81,21 @@ public class GameService {
     public Game makeMove(GameId gameId, PlayerId playerId, int row, int column) { //todo check after frontend linked if correct implementation (rules)
         Player player = playerService.getPlayer(playerId);
         Game game = dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
-
-//        if (game.getBoard().hasValidMoves(player.getDisc())) {
-            game.makeMove(player, row, column);
-//        }else{
-//            pass(player);
-//        }
-
+        game.makeMove(player, row, column);
         dbGameRepository.save(game);
         return game;
     }
 
-//    private void pass(Player player) {
-//        Game game = dbGameRepository.getActiveGameByPlayer(player); // maybe better to just include the gameId
-//
-//        Player curretPlayer = game.getBlackPlayer().getPlayerId().equals(player.getPlayerId())
-//                ? game.getBlackPlayer()
-//                : game.getWhitePlayer();
-//
-//        game.pass(curretPlayer);
-//
-////        dbGameRepository.save(game);
-//    }
+    public Game makeAiMove(UUID id) {
+        GameId gameId = new GameId(id);
+        Game game = dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
+
+        Player aiPlayer = game.getAiPlayer().orElseThrow(() -> new AiPlayerException("No Ai Player found in this game"));
+        AiPlayerRequest aiRequest = AiPlayerRequest.fromDomain(game, aiPlayer.getDisc());
+        AiPlayerResponse aiResponse = aiPlayerService.getAiMove(aiRequest);
+
+        game.makeMove(aiPlayer, aiResponse.row(), aiResponse.column());
+        dbGameRepository.save(game);
+        return game;
+    }
 }

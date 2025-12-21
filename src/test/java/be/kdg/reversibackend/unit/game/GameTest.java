@@ -33,8 +33,8 @@ class GameTest {
     void setup() {
         PlayerId player1Id = new PlayerId(UUID.fromString("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"));
         PlayerId player2Id = new PlayerId(UUID.fromString("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"));
-        player1 = new Player(player1Id, "TestPlayer1", Disc.BLACK);
-        player2 = new Player(player2Id, "TestPlayer2", Disc.WHITE);
+        player1 = new Player(player1Id, "TestPlayer1", Disc.BLACK, false);
+        player2 = new Player(player2Id, "TestPlayer2", Disc.WHITE, false);
         gameId = new GameId(UUID.fromString("11111111-1111-1111-1111-111111111111"));
         lobbyId = UUID.fromString("22222222-2222-2222-2222-222222222222");
         boardId = new ReversiBoardId(UUID.fromString("33333333-3333-3333-3333-333333333333"));

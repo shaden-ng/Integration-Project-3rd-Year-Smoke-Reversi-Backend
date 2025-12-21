@@ -3,6 +3,7 @@ package be.kdg.reversibackend.infrastructure.player.jpa;
 import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.player.Player;
 import be.kdg.reversibackend.domain.player.PlayerId;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -16,20 +17,24 @@ public class JpaPlayerEntity {
     private UUID id;
     private String playerName;
     private String disc;
+    @Column(name = "is_AI")
+    private boolean isAI;
 
     public JpaPlayerEntity() {} // JPA constructor
 
-    public JpaPlayerEntity(UUID id, String playerName, String disc) {
+    public JpaPlayerEntity(UUID id, String playerName, String disc, boolean isAI) {
         this.id = id;
         this.playerName = playerName;
         this.disc = disc;
+        this.isAI = isAI;
     }
 
     public static JpaPlayerEntity fromDomain(Player player) {
         return new JpaPlayerEntity(
                 player.getPlayerId().id(),
                 player.getPlayerName(),
-                player.getDisc().toString()
+                player.getDisc().toString(),
+                player.isAI()
         );
     }
 
@@ -37,7 +42,8 @@ public class JpaPlayerEntity {
         return new Player(
                 new PlayerId(id),
                 playerName,
-                Disc.valueOf(disc.toUpperCase())
+                Disc.valueOf(disc.toUpperCase()),
+                isAI
         );
     }
 }

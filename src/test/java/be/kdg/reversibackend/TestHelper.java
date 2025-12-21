@@ -37,8 +37,8 @@ public class TestHelper {
 
         Disc[][] board = mapper.readValue(jsonBoard, Disc[][].class);
         int[][] directions = new int[][]{{-1, -1}, {-1, 0}, {-1, 1}, {0, -1}, {0, 1}, {1, -1}, {1, 0}, {1, 1}};
-        JpaPlayerEntity jpaPlayer1Entity = new JpaPlayerEntity(UUID.randomUUID(), "TestPlayer1", "BLACK");
-        JpaPlayerEntity jpaPlayer2Entity = new JpaPlayerEntity(UUID.randomUUID(), "TestPlayer2", "BLACK");
+        JpaPlayerEntity jpaPlayer1Entity = new JpaPlayerEntity(UUID.randomUUID(), "TestPlayer1", "BLACK", false);
+        JpaPlayerEntity jpaPlayer2Entity = new JpaPlayerEntity(UUID.randomUUID(), "TestPlayer2", "BLACK", false);
 
         JpaBoardEntity jpaBoardEntity = new JpaBoardEntity(UUID.randomUUID(), board, directions);
         JpaGameEntity gameEntity = new JpaGameEntity(UUID.randomUUID(), UUID.randomUUID(), jpaBoardEntity, jpaPlayer1Entity, jpaPlayer2Entity, Map.of(Disc.BLACK,2, Disc.WHITE, 2), Disc.BLACK, GameStatus.IN_PROGRESS, 0, LocalDateTime.now(), null);
