@@ -99,8 +99,10 @@ public class Game {
             gameStatus = GameStatus.FIRST_PLAYER_WIN;
         } else if (scores.get(Disc.WHITE) > scores.get(Disc.BLACK)) {
             gameStatus = GameStatus.SECOND_PLAYER_WIN;
-        } else {
+        } else if (scores.get(Disc.WHITE).equals(scores.get(Disc.BLACK))) {
             gameStatus = GameStatus.DRAW;
+        }else{
+            gameStatus = GameStatus.CANCELLED;
         }
         endTime = LocalDateTime.now();
     }
