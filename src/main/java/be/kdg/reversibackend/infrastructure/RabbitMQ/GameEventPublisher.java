@@ -1,6 +1,5 @@
 package be.kdg.reversibackend.infrastructure.RabbitMQ;
 
-import be.kdg.reversibackend.domain.*;
 import be.kdg.reversibackend.domain.game.*;
 import be.kdg.reversibackend.infrastructure.RabbitMQ.config.*;
 import be.kdg.reversibackend.infrastructure.RabbitMQ.events.*;
@@ -20,10 +19,12 @@ public class GameEventPublisher {
 
     private final RabbitTemplate rabbitTemplate;
     private final UUID reversiGameId;
+    private final String reversiFrontendUrl;
 
-    public GameEventPublisher(RabbitTemplate rabbitTemplate, @Value("${game.id}") UUID reversiGameId) {
+    public GameEventPublisher(RabbitTemplate rabbitTemplate, @Value("${game.id}") UUID reversiGameId,@Value("${GAME_FRONTEND_URL}") String reversiFrontendUrl) {
         this.rabbitTemplate = rabbitTemplate;
         this.reversiGameId = reversiGameId;
+        this.reversiFrontendUrl = reversiFrontendUrl;
     }
 
     public void publishGameStarted(Game game) {
@@ -33,7 +34,7 @@ public class GameEventPublisher {
                 reversiGameId,
                 game.getGameId().id(),
                 game.getLobbyId(),
-                List.of()
+                List.of(game.getBlackPlayer().getPlayerId().id(), game.getWhitePlayer().getPlayerId().id())
         );
 
         logger.info("Publishing GameStarted event for game instance {}", game.getGameId().id());
@@ -82,7 +83,7 @@ public class GameEventPublisher {
                 "Reversi",
                 "Classic Reversi game",
                 BigDecimal.valueOf(100),
-                "http://localhost:8080",
+                reversiFrontendUrl,
                 2,
                 2
         );
