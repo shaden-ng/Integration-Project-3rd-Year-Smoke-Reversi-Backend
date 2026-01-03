@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.Month;
 import java.util.*;
 
 @Component
@@ -85,7 +86,14 @@ public class GameEventPublisher {
                 BigDecimal.valueOf(100),
                 reversiFrontendUrl,
                 2,
-                2
+                2,
+                "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_HolaReversi_image1600w.jpg",
+                "https://www.spielen.de/cache/uploads/image/65868/5ef5cf2ba083c_largeRl.jpeg",
+                new String[]{"https:ogleusercontent.com/pIA_lXlHoV1DmyPNDtF3Ncz7ARDk7vf9WYPrLwufJkppkWs-eixQ1T14qIXsrH-M8Po", "https://media.istockphoto.com/id/2183504603/vector/othello-background-material.jpg?s=612x612&w=0&k=20&c=1zUI2SqFqDbMqNmBV5Ijj2ixu6nmCEm_WspAO9Cz4Zc=", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt8qPrOfsovDPUT0trm-Z3FneKibCr0O97aw&s"},
+                new String[]{},
+                new String[]{},
+                "Smoke devs",
+                LocalDateTime.of(2004, Month.SEPTEMBER,9,5,30)
         );
 
         logger.info("Publishing GameRegistered event for Reversi (id={})", reversiGameId);

@@ -13,7 +13,14 @@ public record GameRegisteredEvent(
     BigDecimal price,
     String gameServiceUrl,
     int minPlayers,
-    int maxPlayers
+    int maxPlayers,
+    String bannerImage,
+    String displayImage,
+    String[] screenshots,
+    String[] requirements,
+    String[] features,
+    String developer,
+    LocalDateTime releaseDate
 
 ) implements GameEvent {
 
