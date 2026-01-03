@@ -78,6 +78,18 @@ public class GameService {
         return game;
     }
 
+    public Game addGameAgainstAiFromPlatform(UUID lobbyId, UUID playerId) {
+        ReversiBoard board = boardService.createBoard();
+        Player player1 = playerService.getPlayer(new PlayerId(playerId));
+        Player player2 = playerService.createPlayer("Computer", Disc.WHITE, true); //ai player
+
+        GameId gameId = new GameId(UUID.randomUUID());
+        Game game = new Game(gameId, lobbyId, board, player1, player2);
+
+        dbGameRepository.addGame(game);
+        return game;
+    }
+
     public Game getGame(final GameId gameId) {
         return dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
     }

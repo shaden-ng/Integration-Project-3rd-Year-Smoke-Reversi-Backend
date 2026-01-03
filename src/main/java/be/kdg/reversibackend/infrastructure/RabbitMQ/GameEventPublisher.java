@@ -85,7 +85,7 @@ public class GameEventPublisher {
                 "Classic Reversi game",
                 BigDecimal.valueOf(100),
                 reversiFrontendUrl,
-                2,
+                1,
                 2,
                 "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_HolaReversi_image1600w.jpg",
                 "https://www.spielen.de/cache/uploads/image/65868/5ef5cf2ba083c_largeRl.jpeg",
