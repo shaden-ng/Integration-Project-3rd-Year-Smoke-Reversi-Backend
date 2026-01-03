@@ -9,8 +9,10 @@ import be.kdg.reversibackend.domain.exceptions.NotFoundException;
 import be.kdg.reversibackend.domain.game.Game;
 import be.kdg.reversibackend.domain.game.GameId;
 import be.kdg.reversibackend.domain.game.GameRepository;
+import be.kdg.reversibackend.domain.game.GameStatus;
 import be.kdg.reversibackend.domain.player.Player;
 import be.kdg.reversibackend.domain.player.PlayerId;
+import be.kdg.reversibackend.infrastructure.RabbitMQ.GameEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,12 +25,14 @@ public class GameService {
     private final BoardService boardService;
     private final PlayerService playerService;
     private final AiPlayerService aiPlayerService;
+    private final GameEventPublisher eventPublisher;
 
-    public GameService(GameRepository dbGameRepository, BoardService boardService, PlayerService playerService, AiPlayerService aiPlayerService) {
+    public GameService(GameRepository dbGameRepository, BoardService boardService, PlayerService playerService, AiPlayerService aiPlayerService, GameEventPublisher eventPublisher) {
         this.dbGameRepository = dbGameRepository;
         this.boardService = boardService;
         this.playerService = playerService;
         this.aiPlayerService = aiPlayerService;
+        this.eventPublisher = eventPublisher;
     }
 
     //for stand alone 1v1 game only !!!!
@@ -74,6 +78,18 @@ public class GameService {
         return game;
     }
 
+    public Game addGameAgainstAiFromPlatform(UUID lobbyId, UUID playerId) {
+        ReversiBoard board = boardService.createBoard();
+        Player player1 = playerService.getPlayer(new PlayerId(playerId));
+        Player player2 = playerService.createPlayer("Computer", Disc.WHITE, true); //ai player
+
+        GameId gameId = new GameId(UUID.randomUUID());
+        Game game = new Game(gameId, lobbyId, board, player1, player2);
+
+        dbGameRepository.addGame(game);
+        return game;
+    }
+
     public Game getGame(final GameId gameId) {
         return dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
     }
@@ -83,6 +99,11 @@ public class GameService {
         Game game = dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
         game.makeMove(player, row, column);
         dbGameRepository.save(game);
+
+        if (game.getGameStatus() != GameStatus.IN_PROGRESS) {
+            eventPublisher.publishGameFinished(game);
+        }
+
         return game;
     }
 
