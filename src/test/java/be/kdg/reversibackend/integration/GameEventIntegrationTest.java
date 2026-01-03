@@ -3,6 +3,7 @@ package be.kdg.reversibackend.integration;
 import be.kdg.reversibackend.application.GameService;
 // FIX: Import PlayerService and other necessary domain objects for mocking
 import be.kdg.reversibackend.application.PlayerService;
+import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.player.Player;
 import be.kdg.reversibackend.domain.player.PlayerId;
 
@@ -72,8 +73,26 @@ public class GameEventIntegrationTest {
         Player mockPlayer2 = mock(Player.class);
         when(mockPlayer2.getPlayerId()).thenReturn(mockPlayerId2);
 
-        when(playerService.createPlayer(eq(playerName1), any(), false)).thenReturn(mockPlayer1);
-        when(playerService.createPlayer(eq(playerName2), any(), false)).thenReturn(mockPlayer2);
+        when(playerService.createPlayerFromPlatform(
+                any(PlayerId.class), eq("Alice"), eq(Disc.BLACK), eq(false)
+        )).thenReturn(mockPlayer1);
+
+        when(playerService.createPlayerFromPlatform(
+                any(PlayerId.class), eq("Bob"), eq(Disc.WHITE), eq(false)
+        )).thenReturn(mockPlayer2);when(playerService.createPlayerFromPlatform(
+                any(PlayerId.class), eq("Alice"), eq(Disc.BLACK), eq(false)
+        )).thenReturn(mockPlayer1);
+
+        when(playerService.createPlayerFromPlatform(
+                any(PlayerId.class), eq("Bob"), eq(Disc.WHITE), eq(false)
+        )).thenReturn(mockPlayer2);when(playerService.createPlayerFromPlatform(
+                any(PlayerId.class), eq("Alice"), eq(Disc.BLACK), eq(false)
+        )).thenReturn(mockPlayer1);
+
+        when(playerService.createPlayerFromPlatform(
+                any(PlayerId.class), eq("Bob"), eq(Disc.WHITE), eq(false)
+        )).thenReturn(mockPlayer2);
+
 
         Game mockGame = mock(Game.class);
         GameId mockId = mock(GameId.class);

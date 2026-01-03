@@ -22,7 +22,7 @@ public class GameEventPublisher {
     private final UUID reversiGameId;
     private final String reversiFrontendUrl;
 
-    public GameEventPublisher(RabbitTemplate rabbitTemplate, @Value("${game.id}") UUID reversiGameId,@Value("${GAME_FRONTEND_URL}") String reversiFrontendUrl) {
+    public GameEventPublisher(RabbitTemplate rabbitTemplate, @Value("${game.id}") UUID reversiGameId, @Value("${game.frontend.url}") String reversiFrontendUrl) {
         this.rabbitTemplate = rabbitTemplate;
         this.reversiGameId = reversiGameId;
         this.reversiFrontendUrl = reversiFrontendUrl;
