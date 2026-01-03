@@ -32,4 +32,15 @@ public class PlayerService {
                 isAI
         );
         return dbPlayerRepository.addPlayer(player);
-    }}
+    }
+
+    public Player createPlayerFromPlatform(PlayerId playerId, String playerName, Disc disc, boolean isAI) {
+        Player player = new Player(
+                playerId,
+                playerName,
+                disc,
+                isAI
+        );
+        return dbPlayerRepository.addPlayer(player);
+    }
+}
