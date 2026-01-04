@@ -36,5 +36,5 @@ Authorization: Bearer {{token}}
 }
 
 ### Let ai make a move
-POST http://localhost:8082/api/games/a391e705-6ff4-4502-b746-ffd13da21120/ai-moves
+POST http://localhost:8082/api/games/{{game_id}}/ai-moves
 Authorization: Bearer {{token}}
