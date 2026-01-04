@@ -9,6 +9,7 @@ import be.kdg.reversibackend.infrastructure.RabbitMQ.events.StartGameRequestEven
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -18,17 +19,23 @@ public class GameEventListener {
     private final GameService gameService;
     private final PlayerService playerService;
     private final GameEventPublisher gameEventPublisher;
+    private final String gameId;
 
-    public GameEventListener(GameService gameService, PlayerService playerService, GameEventPublisher gameEventPublisher) {
+    public GameEventListener(GameService gameService, PlayerService playerService, GameEventPublisher gameEventPublisher, @Value("${game.id}") String gameId) {
         this.gameService = gameService;
         this.playerService = playerService;
         this.gameEventPublisher = gameEventPublisher;
+        this.gameId = gameId;
     }
 
     @RabbitListener(queues = RabbitMQTopology.START_GAME_REQUEST_QUEUE)
     public void handleStartGameRequest(StartGameRequestEvent event) {
         logger.info("Received StartGameRequest for lobby {} with {} players",
                 event.lobbyId(), event.playerIds().size());
+
+        if(!event.catalogGameId().toString().equals(gameId)){
+            return;
+        }
 
         try {
             if (event.playerIds().size() > 2) {
