@@ -34,9 +34,9 @@ public class GameEventPublisher {
         GameStartedEvent event = new GameStartedEvent(
                 UUID.randomUUID(),
                 LocalDateTime.now(),
+                game.getLobbyId(),
                 reversiGameId,
                 game.getGameId().id(),
-                game.getLobbyId(),
                 List.of(game.getBlackPlayer().getPlayerId().id(), game.getWhitePlayer().getPlayerId().id())
         );
 

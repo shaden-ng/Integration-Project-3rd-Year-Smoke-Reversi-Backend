@@ -8,9 +8,9 @@ import java.util.List;
 public record GameStartedEvent(
         UUID eventId,
         LocalDateTime timestamp,
+        UUID lobbyId,
         UUID catalogGameId,
         UUID gameInstanceId,
-        UUID lobbyId,
         List<UUID> playerIds
 )   implements GameEvent {
     @Override
