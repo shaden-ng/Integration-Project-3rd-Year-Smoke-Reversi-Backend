@@ -31,35 +31,49 @@ public class GameEventListener {
                 event.lobbyId(), event.playerIds().size());
 
         try {
-            if (event.playerIds().size() != 2) {
+            if (event.playerIds().size() > 2) {
                 logger.error("Invalid number of players for lobby {}: expected 2, got {}",
                         event.lobbyId(), event.playerIds().size());
                 return;
             }
 
-            if (event.playerNames() == null || event.playerNames().size() < 2) {
+            if (event.playerNames() == null || event.playerNames().isEmpty()) {
                 logger.error("Missing or insufficient player names for lobby {}.", event.lobbyId());
                 return;
             }
 
-            Player player1 = playerService.createPlayer(event.playerNames().get(0), Disc.BLACK, false);
-            Player player2 = playerService.createPlayer(event.playerNames().get(1), Disc.WHITE, false);
+            Player player1;
+            Player player2;
+            Game game;
 
-            Game game = gameService.addGameFromPlatform(
-                    event.lobbyId(),
-                    player1.getPlayerId().id(),
-                    player2.getPlayerId().id()
-            );
+            if(event.playerIds().size() == 2) {
+                player1 = playerService.createPlayerFromPlatform(new PlayerId(event.playerIds().get(0)), event.playerNames().get(0), Disc.BLACK, false);
+                player2 = playerService.createPlayerFromPlatform(new PlayerId(event.playerIds().get(1)), event.playerNames().get(1), Disc.WHITE, false);
 
-            if (game == null) {
-                logger.error("GameService returned null for game creation in lobby {}", event.lobbyId());
-                return;
+                game = gameService.addGameFromPlatform(
+                        event.lobbyId(),
+                        player1.getPlayerId().id(),
+                        player2.getPlayerId().id()
+                );
+
+                if (game == null) {
+                    logger.error("GameService returned null for game creation in lobby {}", event.lobbyId());
+                    return;
+                }
+                gameEventPublisher.publishGameStarted(game);
+                logger.info("Successfully created game {} for lobby {} with mode 'PvP'", game.getGameId().id(), event.lobbyId());
+
+            } else if (event.playerIds().size() == 1) {
+                player1 = playerService.createPlayerFromPlatform(new PlayerId(event.playerIds().getFirst()), event.playerNames().getFirst(), Disc.BLACK, false);
+
+                game = gameService.addGameAgainstAiFromPlatform(
+                        event.lobbyId(),
+                        player1.getPlayerId().id()
+                );
+
+                gameEventPublisher.publishGameStarted(game);
+                logger.info("Successfully created game {} for lobby {} with mode 'PvNPC'", game.getGameId().id(), event.lobbyId());
             }
-
-            logger.info("Successfully created game {} for lobby {}",
-                    game.getGameId().id(), event.lobbyId());
-
-            gameEventPublisher.publishGameStarted(game);
 
         } catch (Exception e) {
             logger.error("Failed to create game for lobby {}: {}",

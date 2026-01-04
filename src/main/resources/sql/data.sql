@@ -5,7 +5,8 @@ VALUES ('11111111-1111-0000-0000-000000000001', 'AnonymousBlack', 'BLACK', false
        ('33333333-3333-0000-0000-000000000003', 'Peter', 'BLACK', false),
        ('44444444-4444-0000-0000-000000000004', 'Khadid', 'WHITE', false),
        ('55555555-5555-0000-0000-000000000005', 'Miles', 'BLACK', false),
-       ('66666666-6666-0000-0000-000000000006', 'Gwen', 'WHITE', false);
+       ('66666666-6666-0000-0000-000000000006', 'Gwen', 'WHITE', false),
+       ('77777777-7777-0000-0000-000000000007', 'Bot', 'WHITE', true);
 
 -- Insert a sample Reversi board
 INSERT INTO reversi_boards (id, cells, directions)

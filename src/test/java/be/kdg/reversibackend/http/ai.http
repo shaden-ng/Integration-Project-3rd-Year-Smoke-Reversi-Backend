@@ -1,8 +1,11 @@
+@token=eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzdmN3SnYxbUVQVFhDMnNFNXBDUVB4TEIydkNadVFfTkFmdzRQZ2p1N0Y0In0.eyJleHAiOjE3Njc0NTczNjQsImlhdCI6MTc2NzQ1NzA2NCwiYXV0aF90aW1lIjoxNzY3NDUxODIzLCJqdGkiOiJvbnJ0YWM6ZDE1MmU2MTUtZDUyOS0yNjQzLWRjMWMtNDk4MjkzNjczMTNiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MTgwL3JlYWxtcy9zbW9rZSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI4ZWM2MDVmOC1iNzI0LTQwNWMtOTFmYy01OTlmNWU1YjkwYjUiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJyZXZlcnNpIiwic2lkIjoiMTcxNDlkOGItYzliOS00OTU5LTlkM2QtZmU0NDQwZTg2ZjBiIiwiYWNyIjoiMCIsImFsbG93ZWQtb3JpZ2lucyI6WyJodHRwOi8vbG9jYWxob3N0OjUxNzUiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtc21va2UiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJvcGVuaWQgcHJvZmlsZSBlbWFpbCIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJuYW1lIjoidXNlciB0ZXN0IiwicHJlZmVycmVkX3VzZXJuYW1lIjoidGVzdCIsImdpdmVuX25hbWUiOiJ1c2VyIiwiZmFtaWx5X25hbWUiOiJ0ZXN0IiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSJ9.Oxsf1YF89ZPhhPmPm7khrkuJy-ttaRnyjKe8sLWoM8xsM-BxNPzyC74prmAiCBaxcFsLepDygOjoBBrObEjqE6-Uda8I22EvWXYsTYsMA-bjay1dpuGhzo9oN-_eGOe5Ik3qbfJ0YKn6983fOey4QubKGFtTw41HfIaeX50hiLYBMi-u2tMdveFU3i1q5p1YkT3N0b7JNOsfbyDaRFmHK_mkLtIwUi4BHObIlgrL41rB4vrDK7bEvgxuv5CUuHgz-UzDhaHXxLVxHWY3qrXZrUukb-MNWSdlpygaGoKFSOIfKbNzeq1DHez2zNJ1bsk4ZfoqmIolftgF08fgezCXHQ
+
 ### Create new game with one player and one ai
 
 POST http://localhost:8082/api/games/ai
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer {{token}}
 
 {
   "playerId": "33333333-3333-0000-0000-000000000003"
@@ -16,6 +19,7 @@ Accept: application/json
 
 GET http://localhost:8082/api/games/{{game_id}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 
 ### PLayer Make a Move (Black)
@@ -23,6 +27,7 @@ Content-Type: application/json
 POST http://localhost:8082/api/games/{{game_id}}/moves
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer {{token}}
 
 {
   "id": "33333333-3333-0000-0000-000000000003",
@@ -31,4 +36,5 @@ Accept: application/json
 }
 
 ### Let ai make a move
-POST http://localhost:8082/api/games/{{game_id}}/ai-moves
+POST http://localhost:8082/api/games/a391e705-6ff4-4502-b746-ffd13da21120/ai-moves
+Authorization: Bearer {{token}}

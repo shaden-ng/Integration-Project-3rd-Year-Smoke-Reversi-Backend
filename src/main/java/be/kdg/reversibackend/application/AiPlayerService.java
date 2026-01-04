@@ -16,33 +16,31 @@ public class AiPlayerService {
 
     private final RestTemplate restTemplate;
     private final String aiServiceUrl;
+    private final String apiKey;
 
-    public AiPlayerService(RestTemplate restTemplate, @Value("${ai.service.url}") String aiServiceUrl) {
+    public AiPlayerService(RestTemplate restTemplate, @Value("${ai.service.url}") String aiServiceUrl, @Value("${ai.service.api-key}") String apiKey) {
         this.restTemplate = restTemplate;
         this.aiServiceUrl = aiServiceUrl;
+        this.apiKey = apiKey;
     }
 
     public AiPlayerResponse getAiMove(AiPlayerRequest request) {
         String url = aiServiceUrl + "/ai-player/move";
 
-//        logger.info("Requesting AI move from: {}", url);
-//        logger.debug("Request body: {}", request);
-
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("X-API-Key", apiKey);
 
         HttpEntity<AiPlayerRequest> entity = new HttpEntity<>(request, headers);
 
         try {
-            AiPlayerResponse response = restTemplate.postForObject(
+
+            return restTemplate.postForObject(
                     url,
                     entity,
                     AiPlayerResponse.class
             );
-
-            return response;
         } catch (Exception e) {
-//            logger.error("Error calling AI service: {}", e.getMessage(), e);
             throw new RuntimeException("Failed to get AI move: " + e.getMessage(), e);
         }
     }

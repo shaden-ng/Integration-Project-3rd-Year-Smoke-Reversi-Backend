@@ -6,12 +6,13 @@ import org.jmolecules.ddd.annotation.ValueObject;
 import java.util.UUID;
 
 @ValueObject
-public record PlayerDto(UUID playerId, String userName, String disc) {
+public record PlayerDto(UUID playerId, String userName, String disc, boolean isAi) {
     public static PlayerDto fromDomain(final Player player) {
         return new PlayerDto(
                 player.getPlayerId().id(),
                 player.getPlayerName(),
-                player.getDisc().toString()
+                player.getDisc().toString(),
+                player.isAI()
         );
     }
 }

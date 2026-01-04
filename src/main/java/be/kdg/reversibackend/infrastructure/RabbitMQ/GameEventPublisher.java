@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.Month;
 import java.util.*;
 
 @Component
@@ -21,10 +22,12 @@ public class GameEventPublisher {
 
     private final RabbitTemplate rabbitTemplate;
     private final UUID reversiGameId;
+    private final String reversiFrontendUrl;
 
-    public GameEventPublisher(RabbitTemplate rabbitTemplate, @Value("${game.id}") UUID reversiGameId) {
+    public GameEventPublisher(RabbitTemplate rabbitTemplate, @Value("${game.id}") UUID reversiGameId, @Value("${game.frontend.url}") String reversiFrontendUrl) {
         this.rabbitTemplate = rabbitTemplate;
         this.reversiGameId = reversiGameId;
+        this.reversiFrontendUrl = reversiFrontendUrl;
     }
 
     public void publishGameStarted(Game game) {
@@ -34,7 +37,7 @@ public class GameEventPublisher {
                 reversiGameId,
                 game.getGameId().id(),
                 game.getLobbyId(),
-                List.of()
+                List.of(game.getBlackPlayer().getPlayerId().id(), game.getWhitePlayer().getPlayerId().id())
         );
 
         logger.info("Publishing GameStarted event for game instance {}", game.getGameId().id());
