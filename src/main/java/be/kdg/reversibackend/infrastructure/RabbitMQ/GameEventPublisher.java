@@ -1,5 +1,7 @@
 package be.kdg.reversibackend.infrastructure.RabbitMQ;
 
+import be.kdg.reversibackend.api.dto.game.GameAchievementDto;
+import be.kdg.reversibackend.domain.*;
 import be.kdg.reversibackend.domain.game.*;
 import be.kdg.reversibackend.infrastructure.RabbitMQ.config.*;
 import be.kdg.reversibackend.infrastructure.RabbitMQ.events.*;
@@ -89,11 +91,42 @@ public class GameEventPublisher {
                 2,
                 "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_HolaReversi_image1600w.jpg",
                 "https://www.spielen.de/cache/uploads/image/65868/5ef5cf2ba083c_largeRl.jpeg",
+
                 new String[]{"https:ogleusercontent.com/pIA_lXlHoV1DmyPNDtF3Ncz7ARDk7vf9WYPrLwufJkppkWs-eixQ1T14qIXsrH-M8Po", "https://media.istockphoto.com/id/2183504603/vector/othello-background-material.jpg?s=612x612&w=0&k=20&c=1zUI2SqFqDbMqNmBV5Ijj2ixu6nmCEm_WspAO9Cz4Zc=", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt8qPrOfsovDPUT0trm-Z3FneKibCr0O97aw&s"},
-                new String[]{},
-                new String[]{},
+
+                new String[]{
+                        "Java 17+",
+                        "Modern web browser",
+                        "Internet connection"
+                },
+                new String[]{
+                        "Online multiplayer",
+                        "Classic 8x8 Reversi board",
+                        "Ranked matches",
+                        "Achievements system"
+                },
                 "Smoke devs",
-                LocalDateTime.of(2004, Month.SEPTEMBER,9,5,30)
+                LocalDateTime.of(2004, Month.SEPTEMBER,9,5,30),
+                List.of(
+                        new GameAchievementDto(
+                                "Let the world just pass me by...",
+                                "Win a Reversi match under 20 minutes!",
+                                "https://i.pinimg.com/736x/f7/e2/22/f7e222b8be3bfc3778dacd58888f2c53.jpg",
+                                1000
+                        ),
+                        new GameAchievementDto(
+                                "First Flip",
+                                "Win your first Reversi game",
+                                "https://example.com/icons/first-flip.png",
+                                100
+                        ),
+                        new GameAchievementDto(
+                                "Corner Master",
+                                "Capture all four corners in a single game",
+                                "https://example.com/icons/corners.png",
+                                300
+                        )
+                )
         );
 
         logger.info("Publishing GameRegistered event for Reversi (id={})", reversiGameId);
