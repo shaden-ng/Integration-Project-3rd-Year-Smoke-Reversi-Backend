@@ -84,17 +84,16 @@ public class GameEventPublisher {
                 LocalDateTime.now(),
                 reversiGameId,
                 "Reversi",
-                "Strategic board game also known as Othello",
-                BigDecimal.valueOf(150),
-                "http://localhost:5175",
+                "Classic Reversi game",
+                BigDecimal.valueOf(100),
+                reversiFrontendUrl,
+                1,
                 2,
-                2,
-                "https://example.com/images/reversi-banner.png",
-                "https://example.com/images/reversi-display.png",
-                new String[]{
-                        "https://example.com/images/reversi-screenshot-1.png",
-                        "https://example.com/images/reversi-screenshot-2.png"
-                },
+                "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_HolaReversi_image1600w.jpg",
+                "https://www.spielen.de/cache/uploads/image/65868/5ef5cf2ba083c_largeRl.jpeg",
+
+                new String[]{"https:ogleusercontent.com/pIA_lXlHoV1DmyPNDtF3Ncz7ARDk7vf9WYPrLwufJkppkWs-eixQ1T14qIXsrH-M8Po", "https://media.istockphoto.com/id/2183504603/vector/othello-background-material.jpg?s=612x612&w=0&k=20&c=1zUI2SqFqDbMqNmBV5Ijj2ixu6nmCEm_WspAO9Cz4Zc=", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt8qPrOfsovDPUT0trm-Z3FneKibCr0O97aw&s"},
+
                 new String[]{
                         "Java 17+",
                         "Modern web browser",
@@ -106,8 +105,8 @@ public class GameEventPublisher {
                         "Ranked matches",
                         "Achievements system"
                 },
-                "Big Man Game Studios",
-                LocalDateTime.of(2024, 11, 1, 0, 0),
+                "Smoke devs",
+                LocalDateTime.of(2004, Month.SEPTEMBER,9,5,30),
                 List.of(
                         new GameAchievementDto(
                                 "Let the world just pass me by...",
