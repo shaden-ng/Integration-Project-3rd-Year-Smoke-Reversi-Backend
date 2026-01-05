@@ -1,7 +1,6 @@
 package be.kdg.reversibackend.application;
 
 import be.kdg.reversibackend.domain.board.ReversiBoard;
-import be.kdg.reversibackend.domain.board.ReversiBoardId;
 import be.kdg.reversibackend.infrastructure.board.DbBoardRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
