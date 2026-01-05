@@ -1,4 +1,4 @@
--- Insert 2 players
+-- Insert players
 INSERT INTO players (id, player_name, disc, is_AI)
 VALUES ('11111111-1111-0000-0000-000000000001', 'AnonymousBlack', 'BLACK', false),
        ('22222222-2222-0000-0000-000000000002', 'AnonymousWhite', 'WHITE', false),

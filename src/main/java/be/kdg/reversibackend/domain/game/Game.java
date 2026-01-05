@@ -29,7 +29,7 @@ public class Game {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 
-    public Game(GameId gameId, UUID lobbyId, ReversiBoard board, Player blackPlayer, Player whitePlayer) { //only for creating a new game
+    public Game(GameId gameId, UUID lobbyId, ReversiBoard board, Player blackPlayer, Player whitePlayer) { // only for creating a new game
         this.gameId = gameId;
         this.lobbyId = lobbyId;
         this.board = board;

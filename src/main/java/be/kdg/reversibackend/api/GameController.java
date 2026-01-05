@@ -24,13 +24,14 @@ public class GameController {
         this.gameService = gameService;
     }
 
-    // stand alone game only !!! ( = NOT FROM GAME PLATFORM)
+    // stand alone game only !!! ( = NOT FROM GAME PLATFORM) [deprecated]
     @PostMapping
     public ResponseEntity<GameDto> createNewGame() {
         final Game game = gameService.addGame();
         return ResponseEntity.status(HttpStatus.CREATED).body(GameDto.fromDomain(game));
     }
 
+    // stand alone game only !!! ( = NOT FROM GAME PLATFORM) [deprecated]
     @PostMapping("/ai")
     public ResponseEntity<GameDto> createNewGameAgainstAi(@RequestBody NewAIGameDto dto) {
         final Game game = gameService.addGameAgainstAi(dto.playerId());

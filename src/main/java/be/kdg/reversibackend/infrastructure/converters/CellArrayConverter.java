@@ -1,6 +1,5 @@
 package be.kdg.reversibackend.infrastructure.converters;
 
-//import be.kdg.reversibackend.domain.Cell;
 import be.kdg.reversibackend.domain.Disc;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;

@@ -67,9 +67,7 @@ public class JpaGameEntity {
     protected JpaGameEntity() {}
 
     public static JpaGameEntity fromDomain(Game game) {
-//        String boardState = game.getBoard().encodeBoardState();
-
-        JpaGameEntity entity = new JpaGameEntity(
+        return new JpaGameEntity(
                 game.getGameId().id(),
                 game.getLobbyId(),
                 JpaBoardEntity.fromDomain(game.getBoard()),
@@ -82,9 +80,6 @@ public class JpaGameEntity {
                 game.getStartTime(),
                 game.getEndTime()
         );
-
-//        entity.setEndTime(game.getEndTime());
-        return entity;
     }
 
     public Game toDomain() {

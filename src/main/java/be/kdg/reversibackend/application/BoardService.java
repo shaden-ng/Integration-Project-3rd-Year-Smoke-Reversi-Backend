@@ -15,10 +15,6 @@ public class BoardService {
         this.dbBoardRepository = dbBoardRepository;
     }
 
-    public ReversiBoard getBoard(ReversiBoardId boardId) {
-        return dbBoardRepository.getBoard(boardId).orElseThrow(() -> new RuntimeException("Board Not Found with id: " + boardId));
-    }
-
     public ReversiBoard createBoard() {
         ReversiBoard board = new ReversiBoard();
         dbBoardRepository.addBoard(board);

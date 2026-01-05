@@ -21,7 +21,7 @@ public record AiPlayerRequest (
         return new AiPlayerRequest(
                 game.getGameId().toString(),
                 "REVERSI",
-                "MEDIUM", // maybe adjustable (not yet implemented
+                "MEDIUM", // maybe adjustable (not yet implemented)
                 convertBoardToList(game.getBoard()),
                 game.getCurrentTurn().toString(),
                 aiDisc.toString()

@@ -35,7 +35,7 @@ public class GameService {
         this.eventPublisher = eventPublisher;
     }
 
-    //for stand alone 1v1 game only !!!!
+    //for stand alone 1v1 game only !!!! [deprecated]
     public Game addGame() {
         // Create new board in db
         ReversiBoard board = boardService.createBoard();
@@ -50,7 +50,7 @@ public class GameService {
         return game;
     }
 
-    //for stand alone 1v1 game only !!!!
+    //for stand alone 1v1 game only !!!! [deprecated]
     public Game addGameAgainstAi(UUID playerId) {
         ReversiBoard board = boardService.createBoard();
         Player player1 = playerService.getPlayer(new PlayerId(playerId));
