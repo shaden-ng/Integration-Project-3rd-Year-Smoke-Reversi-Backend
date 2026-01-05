@@ -7,7 +7,6 @@ public record StartGameRequestEvent(
         UUID lobbyId,
         UUID catalogGameId,
         List<String> playerNames,
-        List<UUID> playerIds,
-        List<String> playerTypes
+        List<UUID> playerIds
 ) {}
 

@@ -1,12 +1,10 @@
 package be.kdg.reversibackend.integration;
 
 import be.kdg.reversibackend.application.GameService;
-// FIX: Import PlayerService and other necessary domain objects for mocking
 import be.kdg.reversibackend.application.PlayerService;
 import be.kdg.reversibackend.domain.Disc;
 import be.kdg.reversibackend.domain.player.Player;
 import be.kdg.reversibackend.domain.player.PlayerId;
-
 import be.kdg.reversibackend.domain.game.*;
 import be.kdg.reversibackend.infrastructure.RabbitMQ.*;
 import be.kdg.reversibackend.infrastructure.RabbitMQ.config.RabbitMQTopology;
@@ -15,9 +13,7 @@ import be.kdg.reversibackend.infrastructure.RabbitMQ.events.StartGameRequestEven
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
-// FIX: Import for ArgumentMatchers
 import static org.mockito.Mockito.*;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -54,7 +50,7 @@ public class GameEventIntegrationTest {
         UUID lobbyId = UUID.randomUUID();
         String playerName1 = "Alice";
         String playerName2 = "Bob";
-        UUID catalogGameId = UUID.randomUUID();
+        UUID catalogGameId = UUID.fromString("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"); // Use the actual game ID from properties
 
         StartGameRequestEvent event = new StartGameRequestEvent(
                 lobbyId,
@@ -63,43 +59,37 @@ public class GameEventIntegrationTest {
                 List.of(player1Id, player2Id)
         );
 
-        PlayerId mockPlayerId1 = mock(PlayerId.class);
-        when(mockPlayerId1.id()).thenReturn(player1Id);
+        // Create mock players
         Player mockPlayer1 = mock(Player.class);
+        PlayerId mockPlayerId1 = new PlayerId(player1Id);
         when(mockPlayer1.getPlayerId()).thenReturn(mockPlayerId1);
 
-        PlayerId mockPlayerId2 = mock(PlayerId.class);
-        when(mockPlayerId2.id()).thenReturn(player2Id);
         Player mockPlayer2 = mock(Player.class);
+        PlayerId mockPlayerId2 = new PlayerId(player2Id);
         when(mockPlayer2.getPlayerId()).thenReturn(mockPlayerId2);
 
+        // Mock createPlayerFromPlatform (not createPlayer!)
         when(playerService.createPlayerFromPlatform(
-                any(PlayerId.class), eq("Alice"), eq(Disc.BLACK), eq(false)
+                eq(new PlayerId(player1Id)),
+                eq(playerName1),
+                eq(Disc.BLACK),
+                eq(false)
         )).thenReturn(mockPlayer1);
 
         when(playerService.createPlayerFromPlatform(
-                any(PlayerId.class), eq("Bob"), eq(Disc.WHITE), eq(false)
-        )).thenReturn(mockPlayer2);when(playerService.createPlayerFromPlatform(
-                any(PlayerId.class), eq("Alice"), eq(Disc.BLACK), eq(false)
-        )).thenReturn(mockPlayer1);
-
-        when(playerService.createPlayerFromPlatform(
-                any(PlayerId.class), eq("Bob"), eq(Disc.WHITE), eq(false)
-        )).thenReturn(mockPlayer2);when(playerService.createPlayerFromPlatform(
-                any(PlayerId.class), eq("Alice"), eq(Disc.BLACK), eq(false)
-        )).thenReturn(mockPlayer1);
-
-        when(playerService.createPlayerFromPlatform(
-                any(PlayerId.class), eq("Bob"), eq(Disc.WHITE), eq(false)
+                eq(new PlayerId(player2Id)),
+                eq(playerName2),
+                eq(Disc.WHITE),
+                eq(false)
         )).thenReturn(mockPlayer2);
 
-
+        // Create mock game
         Game mockGame = mock(Game.class);
-        GameId mockId = mock(GameId.class);
-        when(mockId.id()).thenReturn(UUID.randomUUID());
-        when(mockGame.getGameId()).thenReturn(mockId);
+        GameId mockGameId = new GameId(UUID.randomUUID());
+        when(mockGame.getGameId()).thenReturn(mockGameId);
 
-        when(gameService.addGameFromPlatform(lobbyId, player1Id, player2Id)).thenReturn(mockGame);
+        when(gameService.addGameFromPlatform(lobbyId, player1Id, player2Id))
+                .thenReturn(mockGame);
 
         // Act
         rabbitTemplate.convertAndSend(
@@ -108,10 +98,26 @@ public class GameEventIntegrationTest {
                 event
         );
 
-        // Wait for async
+        // Wait for async processing
         Thread.sleep(1000);
 
         // Assert
+        verify(playerService, times(1))
+                .createPlayerFromPlatform(
+                        eq(new PlayerId(player1Id)),
+                        eq(playerName1),
+                        eq(Disc.BLACK),
+                        eq(false)
+                );
+
+        verify(playerService, times(1))
+                .createPlayerFromPlatform(
+                        eq(new PlayerId(player2Id)),
+                        eq(playerName2),
+                        eq(Disc.WHITE),
+                        eq(false)
+                );
+
         verify(gameService, times(1))
                 .addGameFromPlatform(lobbyId, player1Id, player2Id);
 
