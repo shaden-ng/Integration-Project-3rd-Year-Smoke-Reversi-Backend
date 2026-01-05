@@ -60,6 +60,25 @@ public class GameController {
         return ResponseEntity.ok(GameDto.fromDomain(game));
     }
 
+    // forfeit endpoint - player surrenders
+    @PostMapping("/{id}/forfeit")
+    public ResponseEntity<GameDto> forfeitGame(
+            @PathVariable UUID id,
+            @RequestParam UUID playerId) {
+        GameId gameId = new GameId(id);
+        PlayerId playerIdObj = new PlayerId(playerId);
+        final Game game = gameService.forfeitGame(gameId, playerIdObj);
+        return ResponseEntity.ok(GameDto.fromDomain(game));
+    }
+
+    // force end game - ends immediately
+    @PostMapping("/{id}/end")
+    public ResponseEntity<GameDto> endGame(@PathVariable UUID id) {
+        GameId gameId = new GameId(id);
+        final Game game = gameService.endGame(gameId);
+        return ResponseEntity.ok(GameDto.fromDomain(game));
+    }
+
     @GetMapping("/{id}/{disc}/moves")
     public ResponseEntity<List<int[]>> getValidMoves(@PathVariable UUID id, @PathVariable Disc disc) {
         GameId gameId = new GameId(id);

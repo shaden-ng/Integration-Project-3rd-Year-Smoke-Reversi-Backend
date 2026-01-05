@@ -107,6 +107,29 @@ public class Game {
         endTime = LocalDateTime.now();
     }
 
+    public void forfeit(Player player) {
+        if (gameStatus != GameStatus.IN_PROGRESS) {
+            throw new InvalidMoveException("Game is already finished");
+        }
+
+        if (player.getDisc() == Disc.BLACK) {
+            gameStatus = GameStatus.SECOND_PLAYER_WIN;
+        } else {
+            gameStatus = GameStatus.FIRST_PLAYER_WIN;
+        }
+
+        countBoardDiscs();
+        endTime = LocalDateTime.now();
+    }
+
+    public void forceEnd() {
+        if (gameStatus != GameStatus.IN_PROGRESS) {
+            throw new InvalidMoveException("Game is already finished");
+        }
+
+        endGame();
+    }
+
     public void countBoardDiscs() {
        this.scores = board.countDiscs();
     }

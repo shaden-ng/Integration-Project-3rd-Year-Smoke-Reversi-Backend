@@ -107,24 +107,34 @@ public class GameEventPublisher {
                 },
                 "Smoke devs",
                 LocalDateTime.of(2004, Month.SEPTEMBER,9,5,30),
+                false,
                 List.of(
                         new GameAchievementDto(
                                 "Let the world just pass me by...",
                                 "Win a Reversi match under 20 minutes!",
                                 "https://i.pinimg.com/736x/f7/e2/22/f7e222b8be3bfc3778dacd58888f2c53.jpg",
-                                1000
+                                1000,
+                                "TIME_BASED",
+                                "{\"maxDurationMinutes\": 1200}",
+                                false
                         ),
                         new GameAchievementDto(
                                 "First Flip",
                                 "Win your first Reversi game",
                                 "https://example.com/icons/first-flip.png",
-                                100
+                                100,
+                                "WIN_COUNT",
+                                "{\"targetWinCount\": 1}",
+                                true
                         ),
                         new GameAchievementDto(
                                 "Corner Master",
                                 "Capture all four corners in a single game",
                                 "https://example.com/icons/corners.png",
-                                300
+                                300,
+                                "CUSTOM_PATTERN",
+                                "{\"cornersCaptured\": 4}",
+                                false
                         )
                 )
         );

@@ -119,4 +119,26 @@ public class GameService {
         dbGameRepository.save(game);
         return game;
     }
+
+    public Game forfeitGame(GameId gameId, PlayerId playerId) {
+        Player player = playerService.getPlayer(playerId);
+        Game game = dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
+
+        game.forfeit(player);
+        dbGameRepository.save(game);
+        eventPublisher.publishGameFinished(game);
+
+        return game;
+    }
+
+    // force end game
+    public Game endGame(GameId gameId) {
+        Game game = dbGameRepository.getGame(gameId).orElseThrow(() -> new NotFoundException("Game Not Found with id: " + gameId));
+
+        game.forceEnd();
+        dbGameRepository.save(game);
+        eventPublisher.publishGameFinished(game);
+
+        return game;
+    }
 }
